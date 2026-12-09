@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below. Redistributions must also carry the NOTICE file (Apache-2.0, section 4(d))."
+type: software
+title: "docloop-press"
+abstract: "Open-source DOCX editor and renderer for people and agents, measured against Microsoft Word."
+authors:
+  - alias: TATOAO
+repository-code: "https://github.com/TATOAO/docloop-press"
+license: Apache-2.0
