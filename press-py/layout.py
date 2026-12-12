@@ -123,6 +123,25 @@ def lines(stream, width):
     yield line, False
 
 
+def line_box(line, fonts, rule, step):
+    """Combine run extents around a shared baseline. Results are points."""
+    above = below = 0.0
+    for name, size in {(g[1], g[2]) for g in line}:
+        ascent, height = fonts.metrics[name]
+        above = max(above, size * ascent)
+        below = max(below, size * (height - ascent))
+    if not line:
+        above, below = 11.0, 2.2
+    natural = above + below
+    if rule == "exact":
+        # A fixed line box allocates roughly four fifths above the baseline.
+        return step / 25, step / 20
+    if rule == "atLeast":
+        height = max(natural, step / 20)
+        return height - below, height
+    return above, natural * step / 240
+
+
 def draw(body, fonts, warn, deadline):
     section = body.find(W + "sectPr")
     if section is not None:
@@ -140,6 +159,7 @@ def draw(body, fonts, warn, deadline):
     pdf = Canvas(None, pagesize=(width, height), invariant=1,
                  initialFontName=fonts.select(family_name(body.find(f".//{W}rFonts"))).fontName)
     y = top
+    previous_after = 0
     for p in body:
         if p.tag == W + "sectPr":
             continue
@@ -156,19 +176,17 @@ def draw(body, fonts, warn, deadline):
             warn("w:jc", "Unsupported alignment treated as left")
         spacing = p.find(f"{W}pPr/{W}spacing")
         rule = attr(spacing, "lineRule", "auto")
-        step = int(attr(spacing, "line", 240))
-        y += twips(spacing, "before")
+        # Measured on unstyled documents with Word 16.0.20625.20174. Omitting
+        # line spacing differs from explicitly selecting single spacing (240).
+        step = int(attr(spacing, "line", 278 if rule == "auto" else 0))
+        if rule not in ("auto", "exact", "atLeast") or step <= 0:
+            warn("w:spacing", "Invalid line spacing, using the default")
+            rule, step = "auto", 278
+        y += max(previous_after, twips(spacing, "before"))
         for line, page_break in lines(characters(p, fonts, warn), available):
             if time.monotonic() > deadline:
                 raise Failure("timeout", "Rendering deadline exceeded")
-            size_pt = max((glyph[2] for glyph in line), default=11)
-            leading = size_pt * 1.2
-            if rule == "exact":
-                leading = step / 20
-            elif rule == "atLeast":
-                leading = max(leading, step / 20)
-            else:
-                leading *= step / 240
+            ascent, leading = line_box(line, fonts, rule, step)
             if y + leading > height - bottom and y > top:
                 pdf.showPage()
                 y = top
@@ -177,7 +195,7 @@ def draw(body, fonts, warn, deadline):
             for (name, points), group in groupby(line, key=lambda g: g[1:3]):
                 text = "".join(g[0] for g in group)
                 pdf.setFont(name, points)
-                pdf.drawString(x, height - y - size_pt, text)
+                pdf.drawString(x, height - y - ascent, text)
                 x += pdf.stringWidth(text, name, points)
             y += leading
             if page_break:
@@ -185,7 +203,7 @@ def draw(body, fonts, warn, deadline):
                 y = top
             if pdf.getPageNumber() > 1000:
                 raise Failure("unsupported_feature", "Page limit exceeded")
-        y += twips(spacing, "after")
+        previous_after = twips(spacing, "after", 8)
     count = pdf.getPageNumber()
     pdf.showPage()
     # ReportLab's invariant timestamp alone gives different PDFs the same ID.

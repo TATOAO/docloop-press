@@ -40,6 +40,12 @@ The renderer reads metadata lazily, then verifies each selected file again befor
 
 The PDF backend embeds static TrueType outlines, including faces in collections. It skips CFF, variable fonts and faces with missing OS/2 metadata or restrictions on outline embedding or subsetting. An unavailable requested family produces an `environment` warning naming the substitute from the verified fontset. A fontset with no usable face fails. Supply fonts you have permission to use and embed.
 
+## Direct paragraph spacing
+
+Single spacing uses each face's vertical metrics. Press combines the largest ascent and descent on a line, applies automatic spacing in 240ths of a line and treats fixed and minimum spacing as twips. Consecutive paragraphs share the larger of the two adjacent spaces. Faces without cap height information retain an em-box baseline. The baseline within a fixed-height line is approximate.
+
+For documents without styles the fallback uses 278/240 line spacing and 8 pt after a paragraph. These estimates come from direct-formatting probes on Word 16.0.20625.20174. With 12 pt Arial, for example, repeated baselines were about 15.98 pt apart with the line setting omitted and 13.80 pt apart with an explicit single line. A document's styles and compatibility settings can change these values.
+
 ## Limits
 
 - The renderer lays out main-story paragraphs in one section. It reads page size and margins, direct run sizes and font names, left/center/right alignment, basic paragraph spacing, explicit line and page breaks. It includes inserted text and skips deleted and hidden runs. It wraps at spaces and uses approximate line heights.

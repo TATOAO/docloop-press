@@ -27,6 +27,26 @@ class Face:
     unavailable: str
 
 
+def line_metrics(font):
+    """Return top-to-baseline and single-line advance, in ems."""
+    em = font["head"].unitsPerEm
+    os2, hhea = font["OS/2"], font["hhea"]
+    if os2.fsSelection & (1 << 7):  # USE_TYPO_METRICS
+        ascent, descent, gap = os2.sTypoAscender, -os2.sTypoDescender, os2.sTypoLineGap
+    else:
+        ascent, descent = os2.usWinAscent, os2.usWinDescent
+        # Only the part of the horizontal-header line box outside the Windows
+        # cell is external leading. Adding the full gap can count it twice.
+        gap = max(0, hhea.ascent - hhea.descent + hhea.lineGap - ascent - descent)
+    height = ascent + gap + descent
+    if min(em, ascent, height) <= 0 or descent < 0:
+        return 1.0, 1.2
+    # Retain the em-box baseline for legacy faces without capital metrics.
+    cap = getattr(os2, "sCapHeight", 0)
+    above = max(ascent + gap, cap) if cap > 0 else em
+    return above / em, max(above, height) / em
+
+
 def describe(font, path, digest, index):
     names = font["name"]
     family = names.getBestFamilyName()
@@ -68,6 +88,7 @@ def inspect_faces(path, digest):
 class Fontset:
     def __init__(self, directory, expected, warn, deadline):
         self.loaded = {}
+        self.metrics = {}
         self.by_name = defaultdict(list)
         self.faces = []
         self.failures = {}
@@ -117,6 +138,7 @@ class Fontset:
             with TTFont(io.BytesIO(data), fontNumber=face.index, lazy=True) as font:
                 if describe(font, face.path, face.digest, face.index) != face:
                     raise Failure("invalid_input", "Font metadata changed after verification")
+                metrics = line_metrics(font)
             font = PDFont(f"press{len(self.loaded)}", io.BytesIO(data), subfontIndex=face.index)
             pdfmetrics.registerFont(font)
             if pdfmetrics.getFont(font.fontName) is not font:
@@ -127,6 +149,7 @@ class Fontset:
             self.failures[face] = "PDF backend could not embed this face"
             return None
         self.loaded[face] = font
+        self.metrics[font.fontName] = metrics
         return font
 
     def select(self, name, warn=None):
