@@ -12,18 +12,13 @@ from itertools import groupby
 from xml.etree.ElementTree import ParseError
 
 from defusedxml.ElementTree import fromstring
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
+
+from errors import Failure
+from fontset import Fontset
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 MIB = 1024 * 1024
-
-
-class Failure(Exception):
-    def __init__(self, code, message):
-        super().__init__(message)
-        self.code = code
 
 
 def read_body(path, expected, info, warn):
@@ -52,37 +47,6 @@ def read_body(path, expected, info, warn):
     return body
 
 
-def load_fonts(directory, expected):
-    # Parse the exact bytes whose hash we checked. Never give a document-supplied
-    # font name to a filesystem or font lookup API.
-    files = []
-    for path in directory.iterdir():
-        if path.suffix.lower() in {".ttc", ".otc", ".otf"}:
-            raise Failure("unsupported_feature", "This renderer accepts standalone TTF files only")
-        if path.suffix.lower() != ".ttf":
-            continue
-        if path.is_symlink() or not path.is_file():
-            raise Failure("invalid_input", "Expected regular TTF files in the fontset")
-        data = path.read_bytes()
-        files.append((hashlib.sha256(data).hexdigest(), data))
-    if not files:
-        raise Failure("invalid_input", "Empty fontset")
-    files.sort()
-    joined = "\n".join(digest for digest, _ in files)
-    actual = "sha256:" + hashlib.sha256(joined.encode("ascii")).hexdigest()
-    if actual != expected:
-        raise Failure("invalid_input", "Fontset SHA-256 mismatch")
-    fonts = {}
-    for index, (_, data) in enumerate(files):
-        try:
-            font = TTFont(f"press{index}", io.BytesIO(data))
-            pdfmetrics.registerFont(font)
-        except Exception as exc:
-            raise Failure("invalid_input", "Cannot embed the supplied TrueType font") from exc
-        fonts.setdefault(font.face.familyName.decode("utf-8", "replace").casefold(), font)
-    return fonts
-
-
 def attr(node, key, default=None):
     return node.get(W + key, default) if node is not None else default
 
@@ -91,9 +55,12 @@ def twips(node, key, default=0):
     return int(attr(node, key, default * 20)) / 20
 
 
+def family_name(face):
+    return attr(face, "ascii") or attr(face, "hAnsi") or attr(face, "eastAsia")
+
+
 def characters(paragraph, fonts, warn):
     """Yield (character, font, point size, advance) or an explicit break."""
-    default = next(iter(fonts.values()))
 
     def runs(parent):
         for node in parent:
@@ -118,11 +85,7 @@ def characters(paragraph, fonts, warn):
         if not 0 < size <= 1638:
             raise Failure("invalid_input", "Invalid run size")
         face = run.find(f"{W}rPr/{W}rFonts")
-        name = attr(face, "ascii") or attr(face, "hAnsi") or attr(face, "eastAsia")
-        font = fonts.get(name.casefold(), default) if name else default
-        if name and name.casefold() not in fonts:
-            family = font.face.familyName.decode("utf-8", "replace")
-            warn("w:rFonts", f"Substituted {family} for {name}", "environment")
+        font = fonts.select(family_name(face), warn)
         for node in run:
             if node.tag == W + "t":
                 for char in node.text or "":
@@ -175,7 +138,7 @@ def draw(body, fonts, warn, deadline):
         raise Failure("invalid_input", "Page dimensions or margins are invalid")
     os.environ["SOURCE_DATE_EPOCH"] = "946684800"  # 2000-01-01 UTC, even in a reproducible build.
     pdf = Canvas(None, pagesize=(width, height), invariant=1,
-                 initialFontName=next(iter(fonts.values())).fontName)
+                 initialFontName=fonts.select(family_name(body.find(f".//{W}rFonts"))).fontName)
     y = top
     for p in body:
         if p.tag == W + "sectPr":
@@ -250,9 +213,10 @@ def render(params, directory, info, deadline):
     try:
         body = read_body(directory / document["path"].replace("\\", "/"),
                          document.get("sha256"), info, warn)
-        fonts = load_fonts(directory / fontset["path"].replace("\\", "/"), fontset["id"])
+        fonts = Fontset(directory / fontset["path"].replace("\\", "/"), fontset["id"], warn, deadline)
         info["fontset"] = fontset["id"]
         pdf, count = draw(body, fonts, warn, deadline)
+        info["x-press-py.fonts"] = fonts.provenance()
     except (OSError, ValueError, KeyError, ParseError, zipfile.BadZipFile, OverflowError,
             RecursionError, zlib.error) as exc:
         raise Failure("invalid_input", f"Cannot render input: {exc}") from exc

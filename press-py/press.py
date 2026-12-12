@@ -13,7 +13,8 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
-from layout import Failure, render
+from errors import Failure
+from layout import render
 
 HERE = Path(__file__).resolve().parent
 SCHEMAS = Path(os.getenv("DOCLOOP_SPEC", HERE.parents[1] / "docloop-spec")) / "schemas"

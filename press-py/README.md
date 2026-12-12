@@ -11,7 +11,7 @@ uv sync --locked
 uv run --frozen python -B -m unittest -v
 ```
 
-The checks generate local documents and use the Bitstream Vera Sans TTF distributed with ReportLab. They inspect the embedded font, PDF text, geometry, metadata, repeatability, input checks and error responses. To validate the manifest and sample outputs, run these commands from the docloop-press root with a sibling spec checkout.
+The checks generate local documents and use the Bitstream Vera Sans TTF distributed with ReportLab. They inspect the embedded font, PDF text, geometry, metadata, repeatability, input checks and error responses. Additional tests build mixed collections locally and exercise face selection, embedding restrictions and file changes. To validate the manifest and sample outputs, run these commands from the docloop-press root with a sibling spec checkout.
 
 ```sh
 uv run --project ../docloop-spec python ../docloop-spec/tools/validate.py impl.schema.json press-py/docloop.impl.json
@@ -30,12 +30,20 @@ uv run --offline --no-sync python -B press.py run --request test-output/sample/r
 
 Use a fresh output directory. Read `response.json` for the PDF path, hashes, page count, revision view, provenance and warnings. The sample request points to its document and font directory relative to the request file.
 
-For a new request, supply `params.document.path`, `params.fontset.path`, `params.fontset.id` and `params.outputs = ["pdf"]`. The font directory must contain standalone, embeddable TTF files. Compute its ID by sorting the files' lowercase SHA-256 hex digests, joining them with a newline and hashing that ASCII string. Prefix the resulting hex digest with `sha256:`.
+For a new request, supply `params.document.path`, `params.fontset.path`, `params.fontset.id` and `params.outputs = ["pdf"]`.
+
+## Fontsets
+
+Pass an explicit directory containing regular font files. The renderer hashes every top-level `.ttf`, `.ttc`, `.otf` and `.otc` file, including unused faces and collections. Extensions are case-insensitive. Compute the ID by sorting the files' lowercase SHA-256 hex digests, joining them with a newline and hashing that ASCII string. Prefix the resulting hex digest with `sha256:`. A collection contributes one digest. An ID mismatch stops the render.
+
+The renderer reads metadata lazily, then verifies each selected file again before loading it into ReportLab. It searches only the requested directory. Family, full and PostScript names are matched case-insensitively. Regular faces (upright, normal width, weight 400) take priority, followed by the nearest weight and width. File digest and collection index break ties. The same ordering supplies a default if the document omits a family. The response lists loaded faces, their file hashes and zero-based collection indexes under `provenance.x-press-py.fonts`.
+
+The PDF backend embeds static TrueType outlines, including faces in collections. It skips CFF, variable fonts and faces with missing OS/2 metadata or restrictions on outline embedding or subsetting. An unavailable requested family produces an `environment` warning naming the substitute from the verified fontset. A fontset with no usable face fails. Supply fonts you have permission to use and embed.
 
 ## Limits
 
 - The renderer lays out main-story paragraphs in one section. It reads page size and margins, direct run sizes and font names, left/center/right alignment, basic paragraph spacing, explicit line and page breaks. It includes inserted text and skips deleted and hidden runs. It wraps at spaces and uses approximate line heights.
-- The default face is the first by file digest. One face per family is selected in this order. A missing requested family produces an `environment` warning naming the substitute from the verified fontset. Missing glyphs become question marks with a warning. Complex script shaping, theme font resolution and mixed scripts in a single run are outside this baseline.
+- Missing glyphs become question marks with a warning. Complex script shaping, theme font resolution and mixed scripts in a single run are outside this baseline.
 - Skipped elements such as tables, drawings and style definitions produce structured warnings. Any warning makes the response `partial`. Requests for revision views other than final or individual pages are unsupported.
 - The renderer reads only the main XML part of a DOCX, without extracting files or following relationships. It rejects DTDs and limits inputs to 32 MiB packages, 2 MiB main XML parts and 1,000 pages. The deadline is checked during layout and before writing the PDF.
 - Local comparisons are advisory. Scoring for admission requires the official evaluation process and matching fontsets.
