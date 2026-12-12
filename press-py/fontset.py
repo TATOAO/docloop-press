@@ -139,7 +139,8 @@ class Fontset:
                 if describe(font, face.path, face.digest, face.index) != face:
                     raise Failure("invalid_input", "Font metadata changed after verification")
                 metrics = line_metrics(font)
-            font = PDFont(f"press{len(self.loaded)}", io.BytesIO(data), subfontIndex=face.index)
+            # ReportLab may retain a registration even when the PostScript name collides.
+            font = PDFont(f"press-{face.digest}-{face.index}", io.BytesIO(data), subfontIndex=face.index)
             pdfmetrics.registerFont(font)
             if pdfmetrics.getFont(font.fontName) is not font:
                 raise ValueError("Duplicate PostScript name")

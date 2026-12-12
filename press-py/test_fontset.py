@@ -23,7 +23,7 @@ from test_press import ENTRY, FAMILY, ROOT, SAMPLE, hash_file, write_docx
 VERA = Path(reportlab.__file__).parent / "fonts"
 
 
-def synthetic(family, *, cff=False, flags=0):
+def synthetic(family, *, cff=False, flags=0, postscript=None):
     builder = FontBuilder(1000, isTTF=not cff)
     glyphs = [".notdef", "A"]
     builder.setupGlyphOrder(glyphs)
@@ -35,7 +35,7 @@ def synthetic(family, *, cff=False, flags=0):
         builder.setupGlyf({name: TTGlyphPen(None).glyph() for name in glyphs})
     builder.setupHorizontalMetrics({name: (500, 0) for name in glyphs})
     builder.setupHorizontalHeader(ascent=800, descent=-200)
-    builder.setupNameTable({"familyName": family, "styleName": "Regular", "psName": family})
+    builder.setupNameTable({"familyName": family, "styleName": "Regular", "psName": postscript or family})
     builder.setupOS2(fsType=flags)
     builder.setupPost()
     return builder.font
@@ -113,6 +113,15 @@ class FontsetTest(unittest.TestCase):
         self.assertEqual(response["status"], "partial")
         self.assertIn("TrueType", response["warnings"][0]["message"])
         self.assertIn(FAMILY, response["warnings"][0]["message"])
+
+    def test_duplicate_postscript_name_does_not_block_other_faces(self):
+        synthetic("First", postscript="SharedPS").save(self.fonts / "first.ttf")
+        synthetic("Second", postscript="SharedPS").save(self.fonts / "second.ttf")
+        synthetic("Third").save(self.fonts / "third.ttf")
+        fonts = Fontset(self.fonts, self.fontset_id(), self.fail, time.monotonic() + 10)
+        self.assertEqual(fonts.select("First").face.name, b"SharedPS")
+        self.assertIsNone(fonts.load(fonts.by_name["second"][0]))
+        self.assertEqual(fonts.select("Third").face.name, b"Third")
 
     def test_restricted(self):
         for flag in (0x0002, 0x0100, 0x0200):
