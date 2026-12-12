@@ -46,6 +46,8 @@ Single spacing uses each face's vertical metrics. Press combines the largest asc
 
 For documents without styles the fallback uses 278/240 line spacing and 8 pt after a paragraph. These estimates come from direct-formatting probes on Word 16.0.20625.20174. With 12 pt Arial, for example, repeated baselines were about 15.98 pt apart with the line setting omitted and 13.80 pt apart with an explicit single line. A document's styles and compatibility settings can change these values.
 
+A leading or consecutive manual break takes its empty line height from the break's run. The empty line at the end of a paragraph uses the paragraph mark's run properties. With no explicit mark formatting, the measured single-line advance is about 14.64 pt on the same Word build.
+
 ## Limits
 
 - The renderer lays out main-story paragraphs in one section. It reads page size and margins, direct run sizes and font names, left/center/right alignment, basic paragraph spacing, explicit line and page breaks. It includes inserted text and skips deleted and hidden runs. It wraps at spaces and uses approximate line heights.

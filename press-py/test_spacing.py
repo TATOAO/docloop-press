@@ -61,3 +61,25 @@ class SpacingTests(unittest.TestCase):
                                     'w:lineRule="atLeast" w:line="400"')
         self.assertAlmostEqual(b - a, 8)
         self.assertAlmostEqual(d - c, 20)
+
+    def test_blank_lines(self):
+        def paragraph(text, mark=""):
+            return ('<w:p><w:pPr><w:spacing w:after="0" w:line="240"/>'
+                    f'{mark}</w:pPr><w:r><w:rPr><w:sz w:val="48"/></w:rPr>{text}</w:r></w:p>')
+
+        body = (paragraph('<w:br/><w:t>One</w:t><w:br/><w:t>Two</w:t><w:br/><w:cr/><w:t>Four</w:t>')
+                + paragraph('<w:t>Five</w:t><w:br/>')
+                + paragraph('<w:t>Six</w:t><w:br/>', '<w:rPr><w:sz w:val="24"/></w:rPr>')
+                + paragraph('<w:t>Seven</w:t>'))
+        response = test_press.RenderTest().render("blank-lines", body)
+        self.assertEqual(response["status"], "ok")
+        page = PdfReader(test_press.WORK / "blank-lines/out/document.pdf").pages[0]
+        y = []
+        text = page.extract_text(visitor_text=lambda s, cm, tm, font, size:
+                                 y.append(float(page.mediabox.height) - tm[5]) if s.strip() else None)
+        self.assertEqual(text.split(), ["One", "Two", "Four", "Five", "Six", "Seven"])
+        step = y[1] - y[0]
+        self.assertAlmostEqual(y[0] - 72 - 24, step, places=3)
+        self.assertAlmostEqual(y[2] - y[1], step * 2, places=3)
+        self.assertAlmostEqual(y[4] - y[3], step + 14.64, places=3)
+        self.assertAlmostEqual(y[5] - y[4], step * 1.5, places=3)

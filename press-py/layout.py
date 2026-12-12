@@ -59,8 +59,21 @@ def family_name(face):
     return attr(face, "ascii") or attr(face, "hAnsi") or attr(face, "eastAsia")
 
 
+def typeface(run, fonts, warn):
+    props = run.find(W + "rPr")
+    if props is not None:
+        for prop in props:
+            if prop.tag not in (W + "sz", W + "rFonts", W + "vanish"):
+                warn(prop.tag)
+    size = int(attr(run.find(f"{W}rPr/{W}sz"), "val", 22)) / 2
+    if not 0 < size <= 1638:
+        raise Failure("invalid_input", "Invalid run size")
+    face = run.find(f"{W}rPr/{W}rFonts")
+    return fonts.select(family_name(face), warn), size
+
+
 def characters(paragraph, fonts, warn):
-    """Yield (character, font, point size, advance) or an explicit break."""
+    """Yield (character or break, font, point size, advance)."""
 
     def runs(parent):
         for node in parent:
@@ -73,19 +86,10 @@ def characters(paragraph, fonts, warn):
                 warn(node.tag)
 
     for run in runs(paragraph):
-        props = run.find(W + "rPr")
-        if props is not None:
-            for prop in props:
-                if prop.tag not in (W + "sz", W + "rFonts", W + "vanish"):
-                    warn(prop.tag)
         vanish = run.find(f"{W}rPr/{W}vanish")
         if vanish is not None and attr(vanish, "val", "1") not in ("false", "0", "off"):
             continue
-        size = int(attr(run.find(f"{W}rPr/{W}sz"), "val", 22)) / 2
-        if not 0 < size <= 1638:
-            raise Failure("invalid_input", "Invalid run size")
-        face = run.find(f"{W}rPr/{W}rFonts")
-        font = fonts.select(family_name(face), warn)
+        font, size = typeface(run, fonts, warn)
         for node in run:
             if node.tag == W + "t":
                 for char in node.text or "":
@@ -97,7 +101,7 @@ def characters(paragraph, fonts, warn):
                 kind = attr(node, "type", "textWrapping")
                 if kind not in ("textWrapping", "page"):
                     warn("w:br", "Column break treated as a line break")
-                yield "page" if kind == "page" else "line"
+                yield ("page" if kind == "page" else "line"), font.fontName, size, 0
             elif node.tag != W + "rPr":
                 warn(node.tag)
 
@@ -106,8 +110,9 @@ def lines(stream, width):
     """Wrap on spaces across run boundaries, splitting overlong words as needed."""
     line, used, split = [], 0, 0
     for glyph in stream:
-        if isinstance(glyph, str):
-            yield line, glyph == "page"
+        if glyph[0] in ("line", "page"):
+            # An empty line takes its metrics from the run containing the break.
+            yield line or [("", *glyph[1:])], glyph[0] == "page"
             line, used, split = [], 0, 0
             continue
         while line and used + glyph[3] > width:
@@ -130,9 +135,9 @@ def line_box(line, fonts, rule, step):
         ascent, height = fonts.metrics[name]
         above = max(above, size * ascent)
         below = max(below, size * (height - ascent))
-    if not line:
-        above, below = 11.0, 2.2
-    natural = above + below
+    # An unstyled, empty paragraph mark advances about 14.64 pt at single
+    # spacing on Word 16.0.20625.20174. It paints no glyphs.
+    natural = above + below if line else 14.64
     if rule == "exact":
         # A fixed line box allocates roughly four fifths above the baseline.
         return step / 25, step / 20
@@ -169,7 +174,7 @@ def draw(body, fonts, warn, deadline):
         props = p.find(W + "pPr")
         if props is not None:
             for node in props:
-                if node.tag not in (W + "jc", W + "spacing"):
+                if node.tag not in (W + "jc", W + "spacing", W + "rPr"):
                     warn(node.tag)
         align = attr(p.find(f"{W}pPr/{W}jc"), "val", "left")
         if align not in ("left", "center", "right"):
@@ -186,6 +191,10 @@ def draw(body, fonts, warn, deadline):
         for line, page_break in lines(characters(p, fonts, warn), available):
             if time.monotonic() > deadline:
                 raise Failure("timeout", "Rendering deadline exceeded")
+            if not line and props is not None and props.find(W + "rPr") is not None:
+                # After a trailing break the empty line belongs to the paragraph mark.
+                face, points = typeface(props, fonts, warn)
+                line = [("", face.fontName, points, 0)]
             ascent, leading = line_box(line, fonts, rule, step)
             if y + leading > height - bottom and y > top:
                 pdf.showPage()
@@ -194,6 +203,8 @@ def draw(body, fonts, warn, deadline):
             x = left + remainder * {"center": 0.5, "right": 1}.get(align, 0)
             for (name, points), group in groupby(line, key=lambda g: g[1:3]):
                 text = "".join(g[0] for g in group)
+                if not text:
+                    continue
                 pdf.setFont(name, points)
                 pdf.drawString(x, height - y - ascent, text)
                 x += pdf.stringWidth(text, name, points)
