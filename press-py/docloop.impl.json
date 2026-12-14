@@ -1,0 +1,26 @@
+{
+  "schema": "docloop.impl/1",
+  "id": "press-py",
+  "version": "0.1.0",
+  "role": "candidate",
+  "implements": { "renderer": "1" },
+  "entry": { "run": ["uv", "run", "--offline", "--no-sync", "python", "-B", "press.py"] },
+  "capabilities": {
+    "renderer": {
+      "outputs": ["pdf"],
+      "max_layout_level": 0,
+      "views": { "revisions": ["final"], "comments": false },
+      "features": {
+        "supported": ["w:p", "w:t", "w:br", "w:cr", "w:sz", "w:rFonts", "w:pgSz", "w:pgMar"],
+        "unsupported": ["w:tbl", "w:drawing", "w:numPr", "w:pStyle"]
+      }
+    }
+  },
+  "determinism": { "deterministic": true },
+  "requirements": {
+    "platforms": ["windows-arm64", "windows-x64", "linux-x64", "linux-arm64", "macos-arm64"],
+    "network": false
+  },
+  "owners": ["@TATOAO"],
+  "license": "Apache-2.0"
+}
