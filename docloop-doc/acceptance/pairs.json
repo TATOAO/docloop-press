@@ -1,0 +1,1477 @@
+{
+  "cn-land": {
+    "index": "https://czt.qinghai.gov.cn/zfxxgk/gz/XWGL_ZC_GZ.html",
+    "doc": {
+      "url": "https://czt.qinghai.gov.cn/static/UpLoadFiles/FGU/20241225/c9d44b48-c26a-11ef-9040-0242ac110002.doc",
+      "sha256": "bb0948a4a844807f92b7b48c8c44ba742d9aef9eaaa98ae00678c6f566e95904",
+      "bytes": 59904
+    },
+    "pdf": {
+      "url": "https://czt.qinghai.gov.cn/static/UpLoadFiles/FGU/20241225/c9d45836-c26a-11ef-9040-0242ac110002.pdf",
+      "sha256": "e5f3196aee62036155458b52a3383cf494605a2970a72a7fe17b4ffc4eb4e247",
+      "bytes": 288367,
+      "pages": 5
+    },
+    "op": {
+      "op": "table.cell_text",
+      "target": {
+        "story": "word/document.xml",
+        "path": "/body/tbl[0]"
+      },
+      "args": {
+        "row": 1,
+        "col": 3,
+        "text": "10-29"
+      },
+      "expect": {
+        "text": "10-20"
+      }
+    },
+    "expected_pages": [
+      4
+    ],
+    "extra_ops": [
+      {
+        "op": "table.cell_text",
+        "target": {
+          "story": "word/document.xml",
+          "path": "/body/tbl[0]"
+        },
+        "args": {
+          "row": 1,
+          "col": 3,
+          "text": "10-25.5"
+        },
+        "expect": {
+          "text": "10-20"
+        }
+      }
+    ]
+  },
+  "cn-pollutants": {
+    "index": "https://www.mee.gov.cn/gzk/",
+    "doc": {
+      "url": "https://www.mee.gov.cn/gzk/gz/202212/P020230111617948023511.doc",
+      "sha256": "d587a3d3064bc60d30638bb8c133793022613f390c9542c5ed8270fb5d53391a",
+      "bytes": 92946
+    },
+    "pdf": {
+      "url": "https://www.mee.gov.cn/gzk/gz/202212/P020230111617948128254.pdf",
+      "sha256": "fab82776eb7ac289bd5f65954f98e10f43f33914bd522be0232ecaf450188fb6",
+      "bytes": 378995,
+      "pages": 11
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2023",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "2026"
+      },
+      "expect": {
+        "text": "2023"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "cn-statistics": {
+    "index": "https://www.mee.gov.cn/gzk/",
+    "doc": {
+      "url": "https://www.mee.gov.cn/gzk/gz/202301/P020230122532016760008.doc",
+      "sha256": "79744472ed5421e5958979cde8fdd33907f975eb91082f4ccdd6f915f853e8da",
+      "bytes": 59904
+    },
+    "pdf": {
+      "url": "https://www.mee.gov.cn/gzk/gz/202301/P020230122532016861965.pdf",
+      "sha256": "87e6c7e8530a8973dd77dc27280dba2ac8294dad0b7b5afcfa2b970b7cd3cafb",
+      "bytes": 530469,
+      "pages": 13
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2023",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "2025"
+      },
+      "expect": {
+        "text": "2023"
+      }
+    },
+    "expected_pages": [
+      1
+    ],
+    "extra_ops": [
+      {
+        "op": "text.replace",
+        "target": {
+          "find": "2023",
+          "occurrence": 1
+        },
+        "expect": {
+          "text": "2023"
+        },
+        "args": {
+          "text": "2026（草稿）"
+        }
+      }
+    ]
+  },
+  "cn-tax": {
+    "index": "https://czt.qinghai.gov.cn/zfxxgk/gz/XWGL_ZC_GZ.html",
+    "doc": {
+      "url": "https://czt.qinghai.gov.cn/static/UpLoadFiles/FGU/20241225/6517ec72-c26b-11ef-b4e5-0242ac110002.doc",
+      "sha256": "8646b2d1ae20259b0f7b3fba98151ca78fa450677fc5e2807675528d73a48f31",
+      "bytes": 26112
+    },
+    "pdf": {
+      "url": "https://czt.qinghai.gov.cn/static/UpLoadFiles/FGU/20241225/6517f99c-c26b-11ef-b4e5-0242ac110002.pdf",
+      "sha256": "53aabc45e8140137332a0c0815d6c712971888db464c1d9c2fe85fe2f303fa68",
+      "bytes": 205045,
+      "pages": 3
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2011",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "2019"
+      },
+      "expect": {
+        "text": "2011"
+      }
+    },
+    "expected_pages": [
+      1
+    ],
+    "extra_ops": [
+      {
+        "op": "text.replace",
+        "target": {
+          "find": "2011年12月28日",
+          "occurrence": 1
+        },
+        "expect": {
+          "text": "2011年12月28日"
+        },
+        "args": {
+          "text": "二〇一一年十二月二十八日"
+        }
+      }
+    ]
+  },
+  "hk-health": {
+    "index": "https://www.healthbureau.gov.hk/cn/download_forms/index.html",
+    "doc": {
+      "url": "https://www.healthbureau.gov.hk/download/code/access/acc_to_info.doc",
+      "sha256": "28329286e6a280cae02ba595f171c16da84efa7f6c944cd732b8527edb63919a",
+      "bytes": 44544
+    },
+    "pdf": {
+      "url": "https://www.healthbureau.gov.hk/download/code/access/acc_to_info.pdf",
+      "sha256": "0e20747123783374e62beb6e7900b8686f3be0743a84228a7bbd7b1b7969459c",
+      "bytes": 238548,
+      "pages": 1
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "通訊地址",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "通訊住址"
+      },
+      "expect": {
+        "text": "通訊地址"
+      }
+    },
+    "expected_pages": [
+      1
+    ],
+    "extra_ops": [
+      {
+        "op": "text.replace",
+        "target": {
+          "find": "通訊地址",
+          "occurrence": 1
+        },
+        "expect": {
+          "text": "通訊地址"
+        },
+        "args": {
+          "text": "辦公通訊地址"
+        }
+      }
+    ]
+  },
+  "hk-treasury": {
+    "index": "https://www.fstb.gov.hk/tb/tc/pub_forms/public-forms.htm",
+    "doc": {
+      "url": "https://www.fstb.gov.hk/tb/tc/pub_forms/docs/accform.doc",
+      "sha256": "fb47284186d6e06757e7851ec495fc48da1589de2b898b4c6ea67ab32bac7fb3",
+      "bytes": 39936
+    },
+    "pdf": {
+      "url": "https://www.fstb.gov.hk/tb/tc/pub_forms/docs/accform.pdf",
+      "sha256": "134c0db99a188405227b1aca98defc01fde59bfbefbc9e8556c5c3bfb5517832",
+      "bytes": 380913,
+      "pages": 1
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "簽署",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "簽名"
+      },
+      "expect": {
+        "text": "簽署"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "tw-coast": {
+    "index": "https://www.cga.gov.tw/GipOpen/wSite/ct?ctNode=9912&mp=9996%2F&xItem=115844",
+    "doc": {
+      "url": "https://www.cga.gov.tw/GipOpen/wSite/public/Attachment/f201801311600doc.doc",
+      "sha256": "5d41b66f81ff74e107043e2e2d31bb409fd378b90bb1f46c9b8de9e3234db231",
+      "bytes": 96768
+    },
+    "pdf": {
+      "url": "https://www.cga.gov.tw/GipOpen/wSite/public/Attachment/f201801311600pdf.pdf",
+      "sha256": "0900802c8d437d5c0b0127604319d90d0f15c26b9112a89f39915b40d1278cc9",
+      "bytes": 112006,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "日",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "號"
+      },
+      "expect": {
+        "text": "日"
+      }
+    },
+    "expected_pages": [
+      1
+    ],
+    "extra_ops": [
+      {
+        "op": "text.replace",
+        "target": {
+          "find": "出生年月日",
+          "occurrence": 1
+        },
+        "expect": {
+          "text": "出生年月日"
+        },
+        "args": {
+          "text": "出生日期"
+        }
+      }
+    ]
+  },
+  "tw-consent": {
+    "index": "https://edb.tycg.gov.tw/News_Content.aspx?n=3841&s=722100",
+    "doc": {
+      "url": "https://ws.tycg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNTcvcmVsZmlsZS8xMDAwNC83MjIxMDAvYzRkMGRmNDUtODUxMS00NzM0LWFiMmItYmE1NmZkOGY0NDEwLmRvYw%3d%3d&n=NOaqlOahiOaHieeUqOeUs%2biri%2bWnlOS7u%2babuC5kb2M%3d",
+      "sha256": "4d267c4eae8ab9b21423d20fd7664c4caa46ade96da8a323c25f687840b229a4",
+      "bytes": 49664
+    },
+    "pdf": {
+      "url": "https://ws.tycg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNTcvcmVsZmlsZS8xMDAwNC83MjIxMDAvYzRkMGRmNDUtODUxMS00NzM0LWFiMmItYmE1NmZkOGY0NDEwLnBkZg%3d%3d&n=NOaqlOahiOaHieeUqOeUs%2biri%2bWnlOS7u%2babuC5wZGY%3d",
+      "sha256": "c7e809d8570f63a2ae9536a084535e10c26a6f0b4feae13772d4db5a8aeaf9b8",
+      "bytes": 56850,
+      "pages": 1
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "本人",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "他人"
+      },
+      "expect": {
+        "text": "本人"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "tw-flow": {
+    "index": "https://edb.tycg.gov.tw/News_Content.aspx?n=3841&s=722100",
+    "doc": {
+      "url": "https://ws.tycg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNTcvcmVsZmlsZS8xMDAwNC83MjIxMDAvMmU0NWNhOWEtN2QzYi00MTBlLTk0ZjQtM2EzYzZhMTA3OGY2LmRvYw%3d%3d&n=Meahg%2bWckuW4guaUv%2bW6nOe2k%2ba%2fn%2beZvOWxleWxgOaqlOahiOaHieeUqOS9nOalrea1geeoi%2bWcli5kb2M%3d",
+      "sha256": "93081872f7d7b164fe2591c7d684e56873b91601a48221567ca63468f94b34ff",
+      "bytes": 158720
+    },
+    "pdf": {
+      "url": "https://ws.tycg.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNTcvcmVsZmlsZS8xMDAwNC83MjIxMDAvMmU0NWNhOWEtN2QzYi00MTBlLTk0ZjQtM2EzYzZhMTA3OGY2LnBkZg%3d%3d&n=Meahg%2bWckuW4guaUv%2bW6nOe2k%2ba%2fn%2beZvOWxleWxgOaqlOahiOaHieeUqOS9nOalrea1geeoi%2bWcli5wZGY%3d",
+      "sha256": "f33f8f2e37b9316d9a93ea95c0fc8a17d624970a2a73f06877116931e7de25ef",
+      "bytes": 60139,
+      "pages": 1
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "流程圖",
+        "occurrence": 1,
+        "within": {
+          "story": "word/header1.xml"
+        }
+      },
+      "args": {
+        "text": "流程表"
+      },
+      "expect": {
+        "text": "流程圖"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "bwbrief": {
+    "index": "https://lehrerfortbildung-bw.de/u_sprachlit/deutsch/gym/weiteres/itg/09tgest/brief/kopierv/",
+    "doc": {
+      "url": "https://lehrerfortbildung-bw.de/u_sprachlit/deutsch/gym/weiteres/itg/09tgest/brief/kopierv/kopierv.doc",
+      "sha256": "c98e233cc405be7ccbd8909280824649a81dd7ed5a3f1339c7701c649dda5bb7",
+      "bytes": 35328
+    },
+    "pdf": {
+      "url": "https://lehrerfortbildung-bw.de/u_sprachlit/deutsch/gym/weiteres/itg/09tgest/brief/kopierv/kopierv.pdf",
+      "sha256": "52b9068c72f5297161909a6fad9add12cc45e3f19354fb95c1f145f30063edc5",
+      "bytes": 61170,
+      "pages": 1
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "Briefs",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "Textes"
+      },
+      "expect": {
+        "text": "Briefs"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "bweco": {
+    "index": "https://lehrerfortbildung-bw.de/u_matnatech/bio/gym/bp2016/fb9/2_oekologie/02_yellow/7_ab/",
+    "doc": {
+      "url": "https://lehrerfortbildung-bw.de/u_matnatech/bio/gym/bp2016/fb9/2_oekologie/02_yellow/7_ab/20206_ab_oekosysteme.doc",
+      "sha256": "4835c94549bcf7425d0e151f143b0535fb9aebc229a4e32387c06e7224be2a0d",
+      "bytes": 171008
+    },
+    "pdf": {
+      "url": "https://lehrerfortbildung-bw.de/u_matnatech/bio/gym/bp2016/fb9/2_oekologie/02_yellow/7_ab/20206_ab_oekosysteme.pdf",
+      "sha256": "6523e97dde99b17908375f07b8b12d267c101b6ab6535e700143d415783f13a3",
+      "bytes": 158647,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2018",
+        "occurrence": 1,
+        "within": {
+          "story": "word/footer1.xml"
+        }
+      },
+      "args": {
+        "text": "2019"
+      },
+      "expect": {
+        "text": "2018"
+      }
+    },
+    "expected_pages": [
+      1,
+      2
+    ]
+  },
+  "bwwolf": {
+    "index": "https://lehrerfortbildung-bw.de/u_matnatech/bio/gym/bp2016/fb9/2_oekologie/03_deutsch/1_gang/2_mat/",
+    "doc": {
+      "url": "https://lehrerfortbildung-bw.de/u_matnatech/bio/gym/bp2016/fb9/2_oekologie/03_deutsch/1_gang/20300_unterrichtsgang_woelfe_deutschland.doc",
+      "sha256": "ea0ebd7b65ba9859324882409b651349e5681c476d7b85569297128e080e7644",
+      "bytes": 39936
+    },
+    "pdf": {
+      "url": "https://lehrerfortbildung-bw.de/u_matnatech/bio/gym/bp2016/fb9/2_oekologie/03_deutsch/1_gang/20300_unterrichtsgang_woelfe_deutschland.pdf",
+      "sha256": "2956c7364694e20cf7828fa5784ac62b2650997c10cc529f60de82942e27a3eb",
+      "bytes": 69513,
+      "pages": 4
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2018",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "2019"
+      },
+      "expect": {
+        "text": "2018"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "fr-annex": {
+    "index": "https://www.pas-de-calais.gouv.fr/actions-de-letat/espace-collectivites-territoriales/elections/elections-politiques/municipales/2026/organisation-materielle-et-deroulement-des-elections/modeles-de-proces-verbaux-et-affiches/communes-de-plus-de-1000-habitants",
+    "doc": {
+      "url": "https://www.pas-de-calais.gouv.fr/sites/default/files/contenu/telechargement/85035/533534/file/Intercalaire%20%20-%20Annexe%20au%20mod%C3%A8le%20A.doc",
+      "sha256": "1b9216e8e181fdd15980227f65d910f875c1835e417beb0a005e1a604acbd8f3",
+      "bytes": 55296
+    },
+    "pdf": {
+      "url": "https://www.pas-de-calais.gouv.fr/sites/default/files/contenu/telechargement/85037/533544/file/Intercalaire%20%20-%20Annexe%20au%20mod%C3%A8le%20A.pdf",
+      "sha256": "fe47358d00404e50e4e51a3384f8a9c7b2a17cf9bddc9b85658c7bc746312ba2",
+      "bytes": 151515,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "INTERCALAIRE",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "Intercalaire"
+      },
+      "expect": {
+        "text": "INTERCALAIRE"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "fr-cm": {
+    "index": "https://www.deux-sevres.gouv.fr/actions-de-letat/citoyennete-elections/elections-politiques/elections-municipales-2026/informations-generales/documentation-pv-affiches-et-calculettes",
+    "doc": {
+      "url": "https://www.deux-sevres.gouv.fr/sites/default/files/contenu/telechargement/61710/495971/file/Feuille%20de%20proclamation%20CM%20-1000.doc",
+      "sha256": "0765b82f6cbc4862d02428452f2464f5fa0c42447cf3198159fda85a9f19608f",
+      "bytes": 59392
+    },
+    "pdf": {
+      "url": "https://www.deux-sevres.gouv.fr/sites/default/files/contenu/telechargement/61705/495946/file/Feuille%20de%20proclamation%20CM%20-1000.pdf",
+      "sha256": "94a73c227e553812c4146d8fc3d97d14794ccb6cc029717442bd31ec74e7c181",
+      "bytes": 136731,
+      "pages": 1
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2025",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "2028"
+      },
+      "expect": {
+        "text": "2025"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "fr-tally": {
+    "index": "https://www.pas-de-calais.gouv.fr/actions-de-letat/espace-collectivites-territoriales/elections/elections-politiques/municipales/2026/organisation-materielle-et-deroulement-des-elections/modeles-de-proces-verbaux-et-affiches/communes-de-plus-de-1000-habitants",
+    "doc": {
+      "url": "https://www.pas-de-calais.gouv.fr/sites/default/files/contenu/telechargement/85023/533466/file/Feuille%20pointage%20%2B%20de%201000.doc",
+      "sha256": "a1adedee4b013edc03c5d32539389a424785c8ba0c4691b17f560237f224594b",
+      "bytes": 67584
+    },
+    "pdf": {
+      "url": "https://www.pas-de-calais.gouv.fr/sites/default/files/contenu/telechargement/85046/533589/file/Feuille%20pointage%20%2B%20de%201000.pdf",
+      "sha256": "2a5499dcbb12e4aedd6496e826b4e9a3089226d47056ef559f83b87af5dc75ce",
+      "bytes": 201207,
+      "pages": 1
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "1000",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "1009"
+      },
+      "expect": {
+        "text": "1000"
+      }
+    },
+    "expected_pages": [
+      1
+    ],
+    "extra_ops": [
+      {
+        "op": "text.replace",
+        "target": {
+          "find": "1000",
+          "occurrence": 1
+        },
+        "expect": {
+          "text": "1000"
+        },
+        "args": {
+          "text": "10000"
+        }
+      }
+    ]
+  },
+  "hkciif-12": {
+    "index": "https://www.ciif.gov.hk/en/grantee-platform/report-forms-download.html",
+    "doc": {
+      "url": "https://www.ciif.gov.hk/download/en/grantee-platform/report-forms-download/staff_arrangement.doc",
+      "sha256": "e5dad2e4483aae700d6c870a3fe0249fd00e64c88d4a24ff00113c80f3e234c6",
+      "bytes": 1190912
+    },
+    "pdf": {
+      "url": "https://www.ciif.gov.hk/download/en/grantee-platform/report-forms-download/staff_arrangement.pdf",
+      "sha256": "a9a7ed96e14bf1ee142c5fe804cf8e9af2ccfbb80d6406162a94d51d6070d34e",
+      "bytes": 123832,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "Project Title:",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "Project Topic:"
+      },
+      "expect": {
+        "text": "Project Title:"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "hkedu-12": {
+    "index": "https://www.edb.gov.hk/en/teacher/qualification-training-development/development/staff-interflow-scheme.html",
+    "doc": {
+      "url": "https://www.edb.gov.hk/attachment/en/teacher/qualification-training-development/development/EDBCM%2015_2026_EN_approved_Appendix%20B.doc",
+      "sha256": "df1bc46ff09320bed9426ecfa385b7931f3ee9501ffa5c7e8403ebfc0b7d970c",
+      "bytes": 235008
+    },
+    "pdf": {
+      "url": "https://www.edb.gov.hk/attachment/en/teacher/qualification-training-development/development/EDBCM%2015_2026_EN_approved_Appendix%20B.pdf",
+      "sha256": "4e6d40c3b97c85244c9b2bc40ebb65be9d4e8b4845889d43d00f820c5b5639d5",
+      "bytes": 386858,
+      "pages": 5
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2026",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "2029"
+      },
+      "expect": {
+        "text": "2026"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "hkedu-13": {
+    "index": "https://www.edb.gov.hk/en/teacher/qualification-training-development/development/staff-interflow-scheme.html",
+    "doc": {
+      "url": "https://www.edb.gov.hk/attachment/en/teacher/qualification-training-development/development/EDBCM%2015_2026_EN_approved_Appendix%20C.doc",
+      "sha256": "1c83cdb6711cf62e4cb07441fe4ac64132bb266709a88f49c9ae33fdb8eccb7a",
+      "bytes": 98816
+    },
+    "pdf": {
+      "url": "https://www.edb.gov.hk/attachment/en/teacher/qualification-training-development/development/EDBCM%2015_2026_EN_approved_Appendix%20C.pdf",
+      "sha256": "90fcd852828a5fac04dcc6206411a619b5187a7cf1022001e5db6ef9aae23540",
+      "bytes": 4479296,
+      "pages": 1
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "School Name:",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "School Code:"
+      },
+      "expect": {
+        "text": "School Name:"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "moebch11-14": {
+    "index": "https://www.moeb.uscourts.gov/chapter-11-local-forms",
+    "doc": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Domestic_Support_Certification.doc",
+      "sha256": "5a7364a3117bd37fa14649157d4d56457c822587567058dac172d20c2769de8a",
+      "bytes": 33280
+    },
+    "pdf": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Domestic_Support_Certification.pdf",
+      "sha256": "74a990ee2d96abd756d0f045e7759fd5c44d61f8e069463c17aa211f7a4093ab",
+      "bytes": 104219,
+      "pages": 1
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2026",
+        "occurrence": 1,
+        "within": {
+          "story": "word/header1.xml"
+        }
+      },
+      "args": {
+        "text": "2027"
+      },
+      "expect": {
+        "text": "2026"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "moebch11-18": {
+    "index": "https://www.moeb.uscourts.gov/chapter-11-local-forms",
+    "doc": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Form%2014%20Notice%20of%20Ch%2011%20Discl%20State%20Hearing%20revised%2012-09.doc",
+      "sha256": "e1e08038125f1b8463894e0530f8b5aa3452fad8bd09b83242750d382a4e644b",
+      "bytes": 26624
+    },
+    "pdf": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Form%2014%20Notice%20of%20Ch%2011%20Discl%20State%20Hearing%20revised%2012-09.pdf",
+      "sha256": "42b4cbe9c39d26b446031011bc8885c42480c3b395835a0b8d4d8ecf9b28fb7a",
+      "bytes": 50985,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "Chapter 11",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "Chapter 12"
+      },
+      "expect": {
+        "text": "Chapter 11"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "moebch11-24": {
+    "index": "https://www.moeb.uscourts.gov/chapter-11-local-forms",
+    "doc": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Omnibus%20Obj%20to%20Claim.doc",
+      "sha256": "5a95ca2cf011109aba3d414d17bf25d6dac3f5e3f71372b289e3b803c67bde5e",
+      "bytes": 31232
+    },
+    "pdf": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Omnibus%20Obj%20to%20Claim.pdf",
+      "sha256": "0b26b3c5ee0e12c142853a0415a7fccfb90a8703d576af50a9482c95200557c3",
+      "bytes": 18525,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2020",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "2026"
+      },
+      "expect": {
+        "text": "2020"
+      }
+    },
+    "expected_pages": [
+      2
+    ]
+  },
+  "mssd-12": {
+    "index": "https://www.mssd.uscourts.gov/court-info/local-rules-and-orders",
+    "doc": {
+      "url": "https://www.mssd.uscourts.gov/sites/mssd/files/local_rules/Form7_Rev2011.doc",
+      "sha256": "49c7fd6782a88385e2794fe9d260ab789272ba320fe34eb673a27638e6060dec",
+      "bytes": 25600
+    },
+    "pdf": {
+      "url": "https://www.mssd.uscourts.gov/sites/mssd/files/local_rules/Form7_Rev2011.pdf",
+      "sha256": "2acbcc30f9613d990d7da0c552b3bb2177ed1357207be6583f3011bc8b598459",
+      "bytes": 588972,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "REPORT",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "RECORD"
+      },
+      "expect": {
+        "text": "REPORT"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "mssd-14": {
+    "index": "https://www.mssd.uscourts.gov/court-info/local-rules-and-orders",
+    "doc": {
+      "url": "https://www.mssd.uscourts.gov/sites/mssd/files/local_rules/Form_Admiralty.doc",
+      "sha256": "d725503323487fe874a560c459c9fb9b1f81c99c42ee481242a3cf541b0c7d5e",
+      "bytes": 193024
+    },
+    "pdf": {
+      "url": "https://www.mssd.uscourts.gov/sites/mssd/files/local_rules/Form_Admiralty.pdf",
+      "sha256": "d694adb4544b56a5a373806bb45a08af8265e30222facd1dc4c92976a2155376",
+      "bytes": 1487955,
+      "pages": 41
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "FORM NO. 1",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "FORM NO. 9"
+      },
+      "expect": {
+        "text": "FORM NO. 1"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "wa-15": {
+    "index": "https://www.familycourt.wa.gov.au/_apps/DocList/doclist.aspx",
+    "doc": {
+      "url": "https://www.familycourt.wa.gov.au/_files/Forms/Affidavit_proof_signature.doc",
+      "sha256": "784972475c5419b1725c326ca413fd06dea4ee867bbb4fcc7a9b38bcbaebdcfd",
+      "bytes": 62464
+    },
+    "pdf": {
+      "url": "https://www.familycourt.wa.gov.au/_files/Forms/Affidavit_proof_signature.pdf",
+      "sha256": "e884799f2617c0472f3775c704401df8b867c63a4c710cf59baa0a2d817f9cf8",
+      "bytes": 131555,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "Family",
+        "occurrence": 1
+      },
+      "expect": {
+        "text": "Family"
+      },
+      "args": {
+        "text": "Review"
+      }
+    },
+    "expect_error": "unsupported_feature"
+  },
+  "wa-29": {
+    "index": "https://www.familycourt.wa.gov.au/_apps/DocList/doclist.aspx",
+    "doc": {
+      "url": "https://www.familycourt.wa.gov.au/_files/Forms/Consent_Order_Annexure_Form_NP5.doc",
+      "sha256": "b7b06cf46b1c401fd8c58f86303ca49dc06697033d2545baf299aba89ec46b3b",
+      "bytes": 43520
+    },
+    "pdf": {
+      "url": "https://www.familycourt.wa.gov.au/_files/Forms/Consent_Order_Annexure_Form_NP5.pdf",
+      "sha256": "b1a48e356de9bd813b49cfc3d7a2581ff2bf61bc2f238499a48fc5c2fc879e50",
+      "bytes": 83201,
+      "pages": 1
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "Family",
+        "occurrence": 1
+      },
+      "expect": {
+        "text": "Family"
+      },
+      "args": {
+        "text": "Review"
+      }
+    },
+    "expect_error": "unsupported_feature"
+  },
+  "wa-41": {
+    "index": "https://www.familycourt.wa.gov.au/_apps/DocList/doclist.aspx",
+    "doc": {
+      "url": "https://www.familycourt.wa.gov.au/_files/Forms/Itemised_Costs_Account_Rule_19_22.doc",
+      "sha256": "385f0479f40f1415474c6923e3badc740d6b9edb2eaf4ca1831824b050f078a7",
+      "bytes": 146432
+    },
+    "pdf": {
+      "url": "https://www.familycourt.wa.gov.au/_files/Forms/Itemised_Costs_Account_Rule_19_22.pdf",
+      "sha256": "70262324f98b5e7713d30bea99fa00d5e8a201a1e2d79e88c03e0ba3611af48d",
+      "bytes": 165380,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "Family",
+        "occurrence": 1
+      },
+      "expect": {
+        "text": "Family"
+      },
+      "args": {
+        "text": "Review"
+      }
+    },
+    "expect_error": "unsupported_feature"
+  },
+  "wa-45": {
+    "index": "https://www.familycourt.wa.gov.au/_apps/DocList/doclist.aspx",
+    "doc": {
+      "url": "https://www.familycourt.wa.gov.au/_files/Forms/Notice_of_Change_of_Name.doc",
+      "sha256": "d2208962b29139cba938b79b5d99f863b56b8a9465b736674239a149903d2471",
+      "bytes": 50688
+    },
+    "pdf": {
+      "url": "https://www.familycourt.wa.gov.au/_files/Forms/Notice_of_Change_of_Name.pdf",
+      "sha256": "1e292e7b6ca5a1e4e0e9117045202985956af6cd4ae76f6dba5c25bf1c06d707",
+      "bytes": 123660,
+      "pages": 1
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "Family",
+        "occurrence": 1
+      },
+      "expect": {
+        "text": "Family"
+      },
+      "args": {
+        "text": "Review"
+      }
+    },
+    "expect_error": "unsupported_feature"
+  },
+  "wa-49": {
+    "index": "https://www.familycourt.wa.gov.au/_apps/DocList/doclist.aspx",
+    "doc": {
+      "url": "https://www.familycourt.wa.gov.au/_files/Forms/Notice_of_Payment_into_Court.doc",
+      "sha256": "7a41e778c9f819f0d8003a4eab005184de3d329229fdb9334c7583b823ce4f75",
+      "bytes": 59392
+    },
+    "pdf": {
+      "url": "https://www.familycourt.wa.gov.au/_files/Forms/Notice_of_Payment_into_Court.pdf",
+      "sha256": "6632e88ab97b45cc3eaf268fc032af82ddd3329e615193fbb1b5fb9d76838ca4",
+      "bytes": 138567,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "Family",
+        "occurrence": 1
+      },
+      "expect": {
+        "text": "Family"
+      },
+      "args": {
+        "text": "Review"
+      }
+    },
+    "expect_error": "unsupported_feature"
+  },
+  "wa-78": {
+    "index": "https://www.familycourt.wa.gov.au/_apps/DocList/doclist.aspx",
+    "doc": {
+      "url": "https://www.familycourt.wa.gov.au/_files/Forms/Certificate_Conferral_Property_Cases_Form_NP11.doc",
+      "sha256": "1919d532d25f5f624b0c74d4c8432a9f41e39fba580ba3653997f3f0edc5a623",
+      "bytes": 50176
+    },
+    "pdf": {
+      "url": "https://www.familycourt.wa.gov.au/_files/Forms/Certificate_Conferral_Property_Cases_Form_NP11.pdf",
+      "sha256": "7b66715d7ac1628ac7a26aa2a11ba3f2fa576deb99517311778664a6fb82a9c7",
+      "bytes": 148123,
+      "pages": 1
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "Family",
+        "occurrence": 1
+      },
+      "expect": {
+        "text": "Family"
+      },
+      "args": {
+        "text": "Review"
+      }
+    },
+    "expect_error": "unsupported_feature"
+  },
+  "wipo2011-3": {
+    "index": "https://www.wipo.int/meetings/en/doc_details.jsp?doc_id=162082",
+    "doc": {
+      "url": "https://www.wipo.int/edocs/mdocs/copyright/en/wipo_cr_consult_ge_11_2/wipo_cr_consult_ge_11_2_1_prov_rev.doc",
+      "sha256": "2bc85bd137db6acf1cda3575da72d22ee750589c3c6de084def3ba2f19c694a4",
+      "bytes": 272384
+    },
+    "pdf": {
+      "url": "https://www.wipo.int/edocs/mdocs/copyright/en/wipo_cr_consult_ge_11_2/wipo_cr_consult_ge_11_2_1_prov_rev.pdf",
+      "sha256": "d15413cffba7931129be391d9587c460e2b0d579a7ef5fd467059abbf58c95b8",
+      "bytes": 42981,
+      "pages": 3
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2011",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "2012"
+      },
+      "expect": {
+        "text": "2011"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "wipo2012-3": {
+    "index": "https://www.wipo.int/meetings/en/doc_details.jsp?doc_id=217522",
+    "doc": {
+      "url": "https://www.wipo.int/edocs/mdocs/madrid/en/wipo_mmp2_12/wipo_mmp2_12_inf_2_prov.doc",
+      "sha256": "e275b3ede1a1280461f37af7673c008fdb4afcf70b295dd12406fcea6458ee30",
+      "bytes": 265728
+    },
+    "pdf": {
+      "url": "https://www.wipo.int/edocs/mdocs/madrid/en/wipo_mmp2_12/wipo_mmp2_12_inf_2_prov.pdf",
+      "sha256": "dac1bef7e9c0e7005d3e51ffb00a5537153a8f4d8c3628df51869ff85facbc76",
+      "bytes": 80730,
+      "pages": 3
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2012",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "2013"
+      },
+      "expect": {
+        "text": "2012"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "moeb21": {
+    "index": "https://www.moeb.uscourts.gov/node/65",
+    "doc": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Settlement%20Conference%20Report.doc",
+      "sha256": "9d420b12b642cf06e8dd6b0ebcc40887c5c0e01d3683c463f37d45e2a40dcf63",
+      "bytes": 30208
+    },
+    "pdf": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Settlement%20Conference%20Report.pdf",
+      "sha256": "58b3460820ef347bf8ed21552d543ed88f536c02da7ca98539acd4aecb14ca8e",
+      "bytes": 18219,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2020",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "2026"
+      },
+      "expect": {
+        "text": "2020"
+      }
+    },
+    "expected_pages": [
+      2
+    ],
+    "extra_ops": [
+      {
+        "op": "char.set",
+        "target": {
+          "find": "2020",
+          "occurrence": 1
+        },
+        "expect": {
+          "text": "2020"
+        },
+        "args": {
+          "bold": true,
+          "color": "194DA3",
+          "underline": "single"
+        }
+      }
+    ]
+  },
+  "moeb22": {
+    "index": "https://www.moeb.uscourts.gov/node/65",
+    "doc": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Sample%20Caption.doc",
+      "sha256": "dd3c0f7776924aa48a155cef2f8325302bab0400188446afbd4d4b59627c5bed",
+      "bytes": 34816
+    },
+    "pdf": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Sample%20Caption.pdf",
+      "sha256": "1772f6cbb94c531c2875770ecd0c9bac5e016e494476091ab436bb22fe4cddf0",
+      "bytes": 20489,
+      "pages": 3
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2008",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "2009"
+      },
+      "expect": {
+        "text": "2008"
+      }
+    },
+    "expected_pages": [
+      3
+    ],
+    "extra_ops": [
+      {
+        "op": "para.insert",
+        "target": {
+          "story": "word/document.xml",
+          "path": "/body/p[0]"
+        },
+        "args": {
+          "position": "after",
+          "text": "Review copy"
+        }
+      }
+    ]
+  },
+  "moeb30": {
+    "index": "https://www.moeb.uscourts.gov/node/65",
+    "doc": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Notice_of_Withdrawal_of_Counsel.doc",
+      "sha256": "44e43c85c792f3b07ddb409c8a82f4a413e62f7bc0e64c8d83a3bacaae9ad2da",
+      "bytes": 30720
+    },
+    "pdf": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Notice_of_Withdrawal_of_Counsel.pdf",
+      "sha256": "f081b0567eaf2694f06bd2d33f30a8f9406f4d7f6a5c8b6289f274eeca5b32b0",
+      "bytes": 63653,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2020",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "2026"
+      },
+      "expect": {
+        "text": "2020"
+      }
+    },
+    "expected_pages": [
+      2
+    ],
+    "extra_ops": [
+      {
+        "op": "text.replace",
+        "target": {
+          "find": "2020",
+          "occurrence": 1
+        },
+        "expect": {
+          "text": "2020"
+        },
+        "args": {
+          "text": "2026 (draft)"
+        }
+      },
+      {
+        "op": "char.set",
+        "target": {
+          "find": "2026 (draft)",
+          "occurrence": 1
+        },
+        "expect": {
+          "text": "2026 (draft)"
+        },
+        "args": {
+          "bold": true,
+          "color": "194DA3",
+          "underline": "single"
+        }
+      },
+      {
+        "op": "para.set",
+        "target": {
+          "find": "2026 (draft)",
+          "occurrence": 1
+        },
+        "expect": {
+          "text": "2026 (draft)"
+        },
+        "args": {
+          "alignment": "center",
+          "space_after_pt": 6
+        }
+      }
+    ]
+  },
+  "moeb31": {
+    "index": "https://www.moeb.uscourts.gov/node/65",
+    "doc": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Notice_of_Withdrawal_of_Counsel_and_Entry.doc",
+      "sha256": "20d9025080342283358a946d7360271f80935437fe7d623db49f108b735235a6",
+      "bytes": 31744
+    },
+    "pdf": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Notice_of_Withdrawal_of_Counsel_and_Entry.pdf",
+      "sha256": "015774954c45343ac0824b162aba787fc28b4ee4eb7f087f4c5a4d754bd4dc45",
+      "bytes": 62644,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2020",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "2026"
+      },
+      "expect": {
+        "text": "2020"
+      }
+    },
+    "expected_pages": [
+      2
+    ],
+    "extra_ops": [
+      {
+        "op": "text.replace",
+        "target": {
+          "find": "2020",
+          "occurrence": 1
+        },
+        "expect": {
+          "text": "2020"
+        },
+        "args": {
+          "text": "2026 (draft)"
+        }
+      }
+    ]
+  },
+  "moeb37": {
+    "index": "https://www.moeb.uscourts.gov/node/65",
+    "doc": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/order_continuing_stay_hearing_past_30_days.doc",
+      "sha256": "7bd6f48096ccbee7c321e9bfdb83d0eddb54d5bee03caf15a19a812c508660dc",
+      "bytes": 27648
+    },
+    "pdf": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Order%20Continuing%20Stay%20Hearing%20Past%2030%20Days.pdf",
+      "sha256": "3e52ac9c1498744f39a8f4d9aa109eefcc8ca3f88f4c0c53e16c395d106d1501",
+      "bytes": 16326,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2020",
+        "occurrence": 1,
+        "within": {
+          "story": "word/footer1.xml"
+        }
+      },
+      "args": {
+        "text": "2026"
+      },
+      "expect": {
+        "text": "2020"
+      }
+    },
+    "expected_pages": [
+      1,
+      2
+    ]
+  },
+  "wipo138173en": {
+    "index": "https://www.wipo.int/meetings/en/doc_details.jsp?doc_id=138173",
+    "doc": {
+      "url": "https://www.wipo.int/edocs/mdocs/govbody/en/a_48/a_48_23.doc",
+      "sha256": "c876761db4dc3923b89b35096223a897d5a166a615d47807b351084c5c8c9d7c",
+      "bytes": 272896
+    },
+    "pdf": {
+      "url": "https://www.wipo.int/edocs/mdocs/govbody/en/a_48/a_48_23.pdf",
+      "sha256": "ab6fada60e3aad80b25ddac49400f459f1d7ad8f0327f258befbb8b352c9756c",
+      "bytes": 38923,
+      "pages": 6
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2010",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "2011"
+      },
+      "expect": {
+        "text": "2010"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "wipo61en": {
+    "index": "https://www.wipo.int/meetings/en/details.jsp?meeting_id=46430",
+    "doc": {
+      "url": "https://www.wipo.int/edocs/mdocs/classifications/en/cws_6/cws_6_1_prov_2.doc",
+      "sha256": "d12a1a5045f68c6aae39b0f262f92dfab02b74355eddf7edb97ce9359bb7a1d1",
+      "bytes": 270336
+    },
+    "pdf": {
+      "url": "https://www.wipo.int/edocs/mdocs/classifications/en/cws_6/cws_6_1_prov_2.pdf",
+      "sha256": "554e5d28cc1e48d4f80953ad40ab87ee3e5ad2943afefe3fc8e134f5f4e57aa0",
+      "bytes": 61110,
+      "pages": 3
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "53",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "54"
+      },
+      "expect": {
+        "text": "53"
+      }
+    },
+    "expected_pages": [
+      2
+    ]
+  },
+  "wipo641en": {
+    "index": "https://www.wipo.int/meetings/en/details.jsp?meeting_id=23305",
+    "doc": {
+      "url": "https://www.wipo.int/edocs/mdocs/govbody/en/wo_cc_64/wo_cc_64_1_prov.doc",
+      "sha256": "eddf516a0007aff152f461dbd953e4e52554b9bf0b726fed6dcc655aafa94d15",
+      "bytes": 251392
+    },
+    "pdf": {
+      "url": "https://www.wipo.int/edocs/mdocs/govbody/en/wo_cc_64/wo_cc_64_1_prov.pdf",
+      "sha256": "db00ca83506c004d882621b48f30e0033b3aef61d92dac223bdf967584ee21c3",
+      "bytes": 249852,
+      "pages": 1
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "2011",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "2012"
+      },
+      "expect": {
+        "text": "2011"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "ch7-extra-1": {
+    "index": "https://www.moeb.uscourts.gov/chapter-7-local-forms",
+    "doc": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Application_Pay_Filing_Fees_Installments.doc",
+      "sha256": "6a3645def80e4373c27fee84ccc4dd645ce1fd8d1b996ede929af42979cffd71",
+      "bytes": 36864
+    },
+    "pdf": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Application_Pay_Filing_Fees_Installments.pdf",
+      "sha256": "7ee99acb248355f64b2261e1be70aa1c2b96dc88a03339bab47bd33f5e645215",
+      "bytes": 159902,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "APPLICATION",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "REVIEW COPY"
+      },
+      "expect": {
+        "text": "APPLICATION"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "ch7-extra-2": {
+    "index": "https://www.moeb.uscourts.gov/chapter-7-local-forms",
+    "doc": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Objection_to_Claim_Form.doc",
+      "sha256": "b670ab304a89d18d7b4abfbb0a545f14a655b51428e67b0e4ae14fb89b5e2862",
+      "bytes": 36352
+    },
+    "pdf": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Objection_to_Claim_Form.pdf",
+      "sha256": "564cbb8180e459d09175f02e74db119ed1f18a7f52006714b7587e56415d8780",
+      "bytes": 23273,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "Location",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "Test Lab"
+      },
+      "expect": {
+        "text": "Location"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "ch7-extra-3": {
+    "index": "https://www.moeb.uscourts.gov/chapter-7-local-forms",
+    "doc": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/LF_26_Notice_Amendment_to_Schedules_and-or_Matrix.doc",
+      "sha256": "2c1f302a5f48352039348db6aa9f54f810b5a2401a78a9613b66399337101894",
+      "bytes": 44544
+    },
+    "pdf": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/LF_26_Notice_Amendment_to_Schedules_and-or_Matrix.pdf",
+      "sha256": "ceb3ece70166113c1b630fed2ed6bd903ff156762b7a3013d06000650c4656c0",
+      "bytes": 187699,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "Additional",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "Supplement"
+      },
+      "expect": {
+        "text": "Additional"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  },
+  "ch7-extra-4": {
+    "index": "https://www.moeb.uscourts.gov/chapter-7-local-forms",
+    "doc": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Stmt%20concerning%20Pymt%20Advices%20Tax%20Rtns.doc",
+      "sha256": "cbde22de1835d620bc290aee8d319460303e087b21777acfc85749dbcdeeb06d",
+      "bytes": 29184
+    },
+    "pdf": {
+      "url": "https://www.moeb.uscourts.gov/sites/moeb/files/Stmt%20concerning%20Pymt%20Advices%20Tax%20Rtns.pdf",
+      "sha256": "86ff0a4a8b2f4b1a9f5ee9f8d5c5bf1e5db160976c0dfe3731327355e048326c",
+      "bytes": 18648,
+      "pages": 2
+    },
+    "op": {
+      "op": "text.replace",
+      "target": {
+        "find": "Statement",
+        "occurrence": 1
+      },
+      "args": {
+        "text": "Test Copy"
+      },
+      "expect": {
+        "text": "Statement"
+      }
+    },
+    "expected_pages": [
+      1
+    ]
+  }
+}

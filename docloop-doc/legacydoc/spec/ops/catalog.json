@@ -1,0 +1,1481 @@
+{
+  "schema": "docloop.ops-catalog/1",
+  "version": "0.2",
+  "notes": [
+    "Each op mirrors one action a user can perform in Microsoft Word. Lengths are in pt, colors are 6-digit RGB hex or 'auto'.",
+    "vba: statements run by the Word reference shim. Predefined variables: d (Document), r (Range resolved from target). {name} is replaced by the argument value; a line whose placeholder argument is absent or null is skipped.",
+    "vba_helpers lists procedures the Word shim must provide; templates may call them.",
+    "Tracking: when an apply request carries 'track', the Word shim sets d.TrackRevisions = True and Application.UserName to the author before running templates and restores both afterwards. revision.track only changes the document's own Track Changes setting."
+  ],
+  "types": {
+    "Color": {
+      "type": "string",
+      "pattern": "^([0-9A-Fa-f]{6}|auto)$"
+    },
+    "Pt": {
+      "type": "number"
+    },
+    "NonNegPt": {
+      "type": "number",
+      "minimum": 0
+    },
+    "Underline": {
+      "enum": [
+        "none",
+        "single",
+        "words",
+        "double",
+        "thick",
+        "dotted",
+        "dash",
+        "wave"
+      ]
+    },
+    "Highlight": {
+      "enum": [
+        "none",
+        "yellow",
+        "green",
+        "cyan",
+        "magenta",
+        "blue",
+        "red",
+        "darkBlue",
+        "darkCyan",
+        "darkGreen",
+        "darkMagenta",
+        "darkRed",
+        "darkYellow",
+        "gray",
+        "lightGray",
+        "black"
+      ]
+    },
+    "Alignment": {
+      "enum": [
+        "left",
+        "center",
+        "right",
+        "justify",
+        "distribute"
+      ]
+    },
+    "Border": {
+      "type": "object",
+      "properties": {
+        "style": {
+          "enum": [
+            "none",
+            "single",
+            "double",
+            "dotted",
+            "dashed",
+            "thick"
+          ]
+        },
+        "width_pt": {
+          "type": "number",
+          "minimum": 0
+        },
+        "color": {
+          "$ref": "#/types/Color"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "vba_helpers": {
+    "RGBHex(hex)": "Convert 'RRGGBB' or 'auto' to a Word color value (wdColorAutomatic for auto).",
+    "UnderlineConst(name)": "Map Underline enum to WdUnderline.",
+    "HighlightConst(name)": "Map Highlight enum to WdColorIndex.",
+    "AlignConst(name)": "Map Alignment enum to WdParagraphAlignment.",
+    "SetLineSpacing(r, rule, value)": "rule in single|multiple|exact|at_least; multiple takes a line count, others pt.",
+    "BreakConst(kind)": "Map break kind to WdBreakType.",
+    "TableAt(d, target)": "Resolve a table block target to a Table object.",
+    "SectionAt(d, index)": "Return d.Sections(index + 1).",
+    "HFConst(kind)": "Map default|first|even to WdHeaderFooterIndex.",
+    "ApplyBorder(borders, side, spec)": "Apply a Border object to one side of a Borders collection.",
+    "InsertParagraphAt(r, position, text, style)": "Insert a new paragraph before or after the block r, set its text and style.",
+    "StyleById(d, styleId)": "Return the Style whose w:styleId matches, independent of UI language.",
+    "DefineStyle(d, styleId, name, type, basedOn, nextStyle, charProps, paraProps)": "Add or modify a style; charProps/paraProps use char.set/para.set keys.",
+    "ApplyList(r, kind, level, format, continuePrevious)": "Apply a bullet, numbered or outline list template.",
+    "InsertTable(d, r, position, rows, cols, data, style, widths, autofit)": "Insert a table before or after block r and fill it.",
+    "SetCellText(t, row, col, text)": "Replace the text of a cell, keeping its first paragraph's formatting.",
+    "InsertRows(t, row, position, count)": "Insert rows above or below a 0-based row.",
+    "InsertCols(t, col, position, count)": "Insert columns left or right of a 0-based column.",
+    "MergeCells(t, from, to)": "Merge the rectangular cell block between two 0-based [row, col] corners.",
+    "SetTable(t, style, autofit, alignment, widths, headerRows, borders)": "Apply table-level properties.",
+    "FormatCells(t, from, to, shading, verticalAlign, borders)": "Apply cell-level properties to a rectangular block.",
+    "SetupSection(s, width, height, orientation, margins, columns, verticalAlign, differentFirst, differentOddEven)": "Apply PageSetup properties.",
+    "InsertToc(d, r, levels, hyperlinks)": "Insert a table of contents at r.",
+    "UpdateAllTocs(d)": "Update every table of contents.",
+    "InsertPicture(r, path, width, height, altText)": "Insert an inline picture embedded in the document (not linked).",
+    "InsertNote(d, r, kind, text)": "Insert a footnote or endnote at r.",
+    "InsertComment(d, r, text, author, initials)": "Add a comment on r with a fixed author identity.",
+    "CommentById(d, id)": "Return the Comment whose w:id matches.",
+    "SetDefaultLanguage(d, bcp47)": "Set the language of all text and the default editing language.",
+    "RevisionById(d, id)": "Return the Revision whose w:id matches in the current file."
+  },
+  "ops": [
+    {
+      "op": "text.insert",
+      "since": "0.1",
+      "target": "position",
+      "args": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Type text at the cursor",
+      "vba": "r.InsertAfter {text}"
+    },
+    {
+      "op": "text.delete",
+      "since": "0.1",
+      "target": "range",
+      "args": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "word": "Select text, press Delete",
+      "vba": "r.Delete"
+    },
+    {
+      "op": "text.replace",
+      "since": "0.1",
+      "target": "range",
+      "args": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Select text, type over it (keeps the formatting of the first replaced character)",
+      "vba": "r.Text = {text}"
+    },
+    {
+      "op": "text.replace_all",
+      "since": "0.1",
+      "target": "document",
+      "args": {
+        "type": "object",
+        "required": [
+          "find",
+          "replace"
+        ],
+        "properties": {
+          "find": {
+            "type": "string",
+            "minLength": 1
+          },
+          "replace": {
+            "type": "string"
+          },
+          "match_case": {
+            "type": "boolean"
+          },
+          "whole_word": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Home > Replace > Replace All",
+      "vba": "With d.Content.Find\n.ClearFormatting\n.Replacement.ClearFormatting\n.Text = {find}\n.Replacement.Text = {replace}\n.MatchCase = {match_case}\n.MatchWholeWord = {whole_word}\n.Forward = True\n.Wrap = wdFindStop\n.Execute Replace:=wdReplaceAll\nEnd With"
+    },
+    {
+      "op": "char.set",
+      "since": "0.1",
+      "target": "range",
+      "args": {
+        "type": "object",
+        "minProperties": 1,
+        "properties": {
+          "font": {
+            "type": "string"
+          },
+          "font_east_asia": {
+            "type": "string"
+          },
+          "size_pt": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 1638
+          },
+          "bold": {
+            "type": "boolean"
+          },
+          "italic": {
+            "type": "boolean"
+          },
+          "underline": {
+            "$ref": "#/types/Underline"
+          },
+          "strike": {
+            "type": "boolean"
+          },
+          "double_strike": {
+            "type": "boolean"
+          },
+          "color": {
+            "$ref": "#/types/Color"
+          },
+          "highlight": {
+            "$ref": "#/types/Highlight"
+          },
+          "superscript": {
+            "type": "boolean"
+          },
+          "subscript": {
+            "type": "boolean"
+          },
+          "small_caps": {
+            "type": "boolean"
+          },
+          "all_caps": {
+            "type": "boolean"
+          },
+          "hidden": {
+            "type": "boolean"
+          },
+          "spacing_pt": {
+            "type": "number"
+          },
+          "scale_percent": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "position_pt": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Home > Font dialog",
+      "vba": "r.Font.Name = {font}\nr.Font.NameFarEast = {font_east_asia}\nr.Font.Size = {size_pt}\nr.Font.Bold = {bold}\nr.Font.Italic = {italic}\nr.Font.Underline = UnderlineConst({underline})\nr.Font.StrikeThrough = {strike}\nr.Font.DoubleStrikeThrough = {double_strike}\nr.Font.Color = RGBHex({color})\nr.HighlightColorIndex = HighlightConst({highlight})\nr.Font.Superscript = {superscript}\nr.Font.Subscript = {subscript}\nr.Font.SmallCaps = {small_caps}\nr.Font.AllCaps = {all_caps}\nr.Font.Hidden = {hidden}\nr.Font.Spacing = {spacing_pt}\nr.Font.Scaling = {scale_percent}\nr.Font.Position = {position_pt}"
+    },
+    {
+      "op": "char.clear",
+      "since": "0.1",
+      "target": "range",
+      "args": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "word": "Home > Clear All Formatting (character only)",
+      "vba": "r.Font.Reset"
+    },
+    {
+      "op": "para.set",
+      "since": "0.1",
+      "target": "range",
+      "args": {
+        "type": "object",
+        "minProperties": 1,
+        "properties": {
+          "alignment": {
+            "$ref": "#/types/Alignment"
+          },
+          "indent_left_pt": {
+            "type": "number"
+          },
+          "indent_right_pt": {
+            "type": "number"
+          },
+          "indent_first_line_pt": {
+            "type": "number",
+            "description": "Negative for hanging indent."
+          },
+          "space_before_pt": {
+            "type": "number",
+            "minimum": 0
+          },
+          "space_after_pt": {
+            "type": "number",
+            "minimum": 0
+          },
+          "line_spacing": {
+            "type": "object",
+            "required": [
+              "rule"
+            ],
+            "properties": {
+              "rule": {
+                "enum": [
+                  "single",
+                  "multiple",
+                  "exact",
+                  "at_least"
+                ]
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          },
+          "keep_with_next": {
+            "type": "boolean"
+          },
+          "keep_lines_together": {
+            "type": "boolean"
+          },
+          "page_break_before": {
+            "type": "boolean"
+          },
+          "widow_control": {
+            "type": "boolean"
+          },
+          "outline_level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "snap_to_grid": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Home > Paragraph dialog (applies to every paragraph the range touches)",
+      "vba": "r.ParagraphFormat.Alignment = AlignConst({alignment})\nr.ParagraphFormat.LeftIndent = {indent_left_pt}\nr.ParagraphFormat.RightIndent = {indent_right_pt}\nr.ParagraphFormat.FirstLineIndent = {indent_first_line_pt}\nr.ParagraphFormat.SpaceBefore = {space_before_pt}\nr.ParagraphFormat.SpaceAfter = {space_after_pt}\nSetLineSpacing r, {line_spacing.rule}, {line_spacing.value}\nr.ParagraphFormat.KeepWithNext = {keep_with_next}\nr.ParagraphFormat.KeepTogether = {keep_lines_together}\nr.ParagraphFormat.PageBreakBefore = {page_break_before}\nr.ParagraphFormat.WidowControl = {widow_control}\nr.ParagraphFormat.OutlineLevel = {outline_level}\nr.ParagraphFormat.DisableLineHeightGrid = Not {snap_to_grid}"
+    },
+    {
+      "op": "para.insert",
+      "since": "0.1",
+      "target": "block",
+      "args": {
+        "type": "object",
+        "required": [
+          "position"
+        ],
+        "properties": {
+          "position": {
+            "enum": [
+              "before",
+              "after"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "style": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Press Enter at the start or end of a paragraph, then type",
+      "vba": "InsertParagraphAt r, {position}, {text}, {style}"
+    },
+    {
+      "op": "para.delete",
+      "since": "0.1",
+      "target": "block",
+      "args": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "word": "Select the whole paragraph including its mark, press Delete",
+      "vba": "r.Delete"
+    },
+    {
+      "op": "para.split",
+      "since": "0.1",
+      "target": "position",
+      "args": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "word": "Press Enter",
+      "vba": "r.InsertParagraphAfter"
+    },
+    {
+      "op": "para.merge_next",
+      "since": "0.1",
+      "target": "block",
+      "args": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "word": "Press Delete at the end of a paragraph",
+      "vba": "r.Paragraphs(1).Range.Characters.Last.Delete"
+    },
+    {
+      "op": "style.apply",
+      "since": "0.1",
+      "target": "range",
+      "args": {
+        "type": "object",
+        "required": [
+          "style"
+        ],
+        "properties": {
+          "style": {
+            "type": "string",
+            "description": "Style ID (w:styleId), not the localized display name."
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Home > Styles gallery",
+      "vba": "r.Style = StyleById(d, {style})"
+    },
+    {
+      "op": "style.define",
+      "since": "0.1",
+      "target": "document",
+      "args": {
+        "type": "object",
+        "required": [
+          "style",
+          "type"
+        ],
+        "properties": {
+          "style": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "paragraph",
+              "character",
+              "table"
+            ]
+          },
+          "based_on": {
+            "type": "string"
+          },
+          "next": {
+            "type": "string"
+          },
+          "char": {
+            "type": "object",
+            "description": "Same keys as char.set args."
+          },
+          "para": {
+            "type": "object",
+            "description": "Same keys as para.set args."
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Styles pane > New Style / Modify Style",
+      "vba": "DefineStyle d, {style}, {name}, {type}, {based_on}, {next}, {char}, {para}"
+    },
+    {
+      "op": "list.apply",
+      "since": "0.1",
+      "target": "range",
+      "args": {
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "bullet",
+              "numbered",
+              "outline"
+            ]
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "format": {
+            "type": "string",
+            "description": "Number format, e.g. decimal, lowerLetter, chineseCounting."
+          },
+          "continue_previous": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Home > Bullets / Numbering / Multilevel List",
+      "vba": "ApplyList r, {kind}, {level}, {format}, {continue_previous}"
+    },
+    {
+      "op": "list.remove",
+      "since": "0.1",
+      "target": "range",
+      "args": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "word": "Home > Numbering > None",
+      "vba": "r.ListFormat.RemoveNumbers"
+    },
+    {
+      "op": "list.set_level",
+      "since": "0.1",
+      "target": "range",
+      "args": {
+        "type": "object",
+        "required": [
+          "level"
+        ],
+        "properties": {
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Increase / Decrease Indent within a list",
+      "vba": "r.ListFormat.ListLevelNumber = {level} + 1"
+    },
+    {
+      "op": "break.insert",
+      "since": "0.1",
+      "target": "position",
+      "args": {
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "line",
+              "page",
+              "column",
+              "section_next",
+              "section_continuous",
+              "section_even",
+              "section_odd"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Layout > Breaks",
+      "vba": "r.InsertBreak BreakConst({kind})"
+    },
+    {
+      "op": "table.insert",
+      "since": "0.1",
+      "target": "block",
+      "args": {
+        "type": "object",
+        "required": [
+          "rows",
+          "cols",
+          "position"
+        ],
+        "properties": {
+          "position": {
+            "enum": [
+              "before",
+              "after"
+            ]
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32767
+          },
+          "cols": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 63
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "style": {
+            "type": "string"
+          },
+          "widths_pt": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "autofit": {
+            "enum": [
+              "fixed",
+              "content",
+              "window"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Insert > Table",
+      "vba": "InsertTable d, r, {position}, {rows}, {cols}, {data}, {style}, {widths_pt}, {autofit}"
+    },
+    {
+      "op": "table.delete",
+      "since": "0.1",
+      "target": "block",
+      "args": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "word": "Table Layout > Delete > Delete Table",
+      "vba": "TableAt(d, r).Delete"
+    },
+    {
+      "op": "table.cell_text",
+      "since": "0.1",
+      "target": "block",
+      "args": {
+        "type": "object",
+        "required": [
+          "row",
+          "col",
+          "text"
+        ],
+        "properties": {
+          "row": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "col": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Click into a cell and type over its content",
+      "vba": "SetCellText TableAt(d, r), {row}, {col}, {text}"
+    },
+    {
+      "op": "table.row_insert",
+      "since": "0.1",
+      "target": "block",
+      "args": {
+        "type": "object",
+        "required": [
+          "row",
+          "position"
+        ],
+        "properties": {
+          "row": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "position": {
+            "enum": [
+              "above",
+              "below"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Table Layout > Insert Above / Below",
+      "vba": "InsertRows TableAt(d, r), {row}, {position}, {count}"
+    },
+    {
+      "op": "table.row_delete",
+      "since": "0.1",
+      "target": "block",
+      "args": {
+        "type": "object",
+        "required": [
+          "row"
+        ],
+        "properties": {
+          "row": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Table Layout > Delete Rows",
+      "vba": "TableAt(d, r).Rows({row} + 1).Delete"
+    },
+    {
+      "op": "table.col_insert",
+      "since": "0.1",
+      "target": "block",
+      "args": {
+        "type": "object",
+        "required": [
+          "col",
+          "position"
+        ],
+        "properties": {
+          "col": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "position": {
+            "enum": [
+              "left",
+              "right"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Table Layout > Insert Left / Right",
+      "vba": "InsertCols TableAt(d, r), {col}, {position}, {count}"
+    },
+    {
+      "op": "table.col_delete",
+      "since": "0.1",
+      "target": "block",
+      "args": {
+        "type": "object",
+        "required": [
+          "col"
+        ],
+        "properties": {
+          "col": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Table Layout > Delete Columns",
+      "vba": "TableAt(d, r).Columns({col} + 1).Delete"
+    },
+    {
+      "op": "table.merge",
+      "since": "0.1",
+      "target": "block",
+      "args": {
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Select cells > Table Layout > Merge Cells",
+      "vba": "MergeCells TableAt(d, r), {from}, {to}"
+    },
+    {
+      "op": "table.split_cell",
+      "since": "0.1",
+      "target": "block",
+      "args": {
+        "type": "object",
+        "required": [
+          "row",
+          "col",
+          "rows",
+          "cols"
+        ],
+        "properties": {
+          "row": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "col": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "cols": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Table Layout > Split Cells",
+      "vba": "TableAt(d, r).Cell({row} + 1, {col} + 1).Split {rows}, {cols}"
+    },
+    {
+      "op": "table.set",
+      "since": "0.1",
+      "target": "block",
+      "args": {
+        "type": "object",
+        "minProperties": 1,
+        "properties": {
+          "style": {
+            "type": "string"
+          },
+          "autofit": {
+            "enum": [
+              "fixed",
+              "content",
+              "window"
+            ]
+          },
+          "alignment": {
+            "enum": [
+              "left",
+              "center",
+              "right"
+            ]
+          },
+          "widths_pt": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "header_rows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "borders": {
+            "type": "object",
+            "properties": {
+              "top": {
+                "$ref": "#/types/Border"
+              },
+              "bottom": {
+                "$ref": "#/types/Border"
+              },
+              "left": {
+                "$ref": "#/types/Border"
+              },
+              "right": {
+                "$ref": "#/types/Border"
+              },
+              "inside_h": {
+                "$ref": "#/types/Border"
+              },
+              "inside_v": {
+                "$ref": "#/types/Border"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Table Design / Table Properties",
+      "vba": "SetTable TableAt(d, r), {style}, {autofit}, {alignment}, {widths_pt}, {header_rows}, {borders}"
+    },
+    {
+      "op": "table.cell_format",
+      "since": "0.1",
+      "target": "block",
+      "args": {
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "shading": {
+            "$ref": "#/types/Color"
+          },
+          "vertical_align": {
+            "enum": [
+              "top",
+              "center",
+              "bottom"
+            ]
+          },
+          "borders": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Select cells > Shading / Borders / Cell Alignment",
+      "vba": "FormatCells TableAt(d, r), {from}, {to}, {shading}, {vertical_align}, {borders}"
+    },
+    {
+      "op": "section.set",
+      "since": "0.1",
+      "target": "document",
+      "args": {
+        "type": "object",
+        "required": [
+          "section"
+        ],
+        "properties": {
+          "section": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page_width_pt": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "page_height_pt": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "orientation": {
+            "enum": [
+              "portrait",
+              "landscape"
+            ]
+          },
+          "margins_pt": {
+            "type": "object",
+            "properties": {
+              "top": {
+                "type": "number"
+              },
+              "bottom": {
+                "type": "number"
+              },
+              "left": {
+                "type": "number"
+              },
+              "right": {
+                "type": "number"
+              },
+              "header": {
+                "type": "number"
+              },
+              "footer": {
+                "type": "number"
+              },
+              "gutter": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          "columns": {
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 45
+              },
+              "spacing_pt": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          },
+          "vertical_align": {
+            "enum": [
+              "top",
+              "center",
+              "justify",
+              "bottom"
+            ]
+          },
+          "different_first_page": {
+            "type": "boolean"
+          },
+          "different_odd_even": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Layout > Page Setup",
+      "vba": "SetupSection SectionAt(d, {section}), {page_width_pt}, {page_height_pt}, {orientation}, {margins_pt}, {columns}, {vertical_align}, {different_first_page}, {different_odd_even}"
+    },
+    {
+      "op": "header.set_text",
+      "since": "0.1",
+      "target": "document",
+      "args": {
+        "type": "object",
+        "required": [
+          "section",
+          "kind",
+          "text"
+        ],
+        "properties": {
+          "section": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kind": {
+            "enum": [
+              "default",
+              "first",
+              "even"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "link_to_previous": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Insert > Header > Edit Header",
+      "vba": "With SectionAt(d, {section}).Headers(HFConst({kind}))\n.LinkToPrevious = {link_to_previous}\n.Range.Text = {text}\nEnd With"
+    },
+    {
+      "op": "footer.set_text",
+      "since": "0.1",
+      "target": "document",
+      "args": {
+        "type": "object",
+        "required": [
+          "section",
+          "kind",
+          "text"
+        ],
+        "properties": {
+          "section": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kind": {
+            "enum": [
+              "default",
+              "first",
+              "even"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "link_to_previous": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Insert > Footer > Edit Footer",
+      "vba": "With SectionAt(d, {section}).Footers(HFConst({kind}))\n.LinkToPrevious = {link_to_previous}\n.Range.Text = {text}\nEnd With"
+    },
+    {
+      "op": "field.insert",
+      "since": "0.1",
+      "target": "position",
+      "args": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Field code without braces, e.g. PAGE, NUMPAGES, DATE \\@ \"yyyy-MM-dd\"."
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Insert > Quick Parts > Field",
+      "vba": "d.Fields.Add r, wdFieldEmpty, {code}, False"
+    },
+    {
+      "op": "field.update_all",
+      "since": "0.1",
+      "target": "document",
+      "args": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "word": "Select all, press F9",
+      "vba": "d.Fields.Update"
+    },
+    {
+      "op": "toc.insert",
+      "since": "0.1",
+      "target": "position",
+      "args": {
+        "type": "object",
+        "properties": {
+          "levels": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "hyperlinks": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "References > Table of Contents",
+      "vba": "InsertToc d, r, {levels}, {hyperlinks}"
+    },
+    {
+      "op": "toc.update",
+      "since": "0.1",
+      "target": "document",
+      "args": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "word": "References > Update Table",
+      "vba": "UpdateAllTocs d"
+    },
+    {
+      "op": "image.insert",
+      "since": "0.1",
+      "target": "position",
+      "args": {
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "properties": {
+          "file": {
+            "type": "object",
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string"
+              }
+            }
+          },
+          "width_pt": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "height_pt": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "alt_text": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Insert > Pictures (In Line with Text)",
+      "vba": "InsertPicture r, {file.path}, {width_pt}, {height_pt}, {alt_text}"
+    },
+    {
+      "op": "link.insert",
+      "since": "0.1",
+      "target": "range",
+      "args": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "tooltip": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Insert > Link",
+      "vba": "d.Hyperlinks.Add Anchor:=r, Address:={url}, ScreenTip:={tooltip}"
+    },
+    {
+      "op": "bookmark.insert",
+      "since": "0.1",
+      "target": "range",
+      "args": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,39}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Insert > Bookmark",
+      "vba": "d.Bookmarks.Add {name}, r"
+    },
+    {
+      "op": "note.insert",
+      "since": "0.1",
+      "target": "position",
+      "args": {
+        "type": "object",
+        "required": [
+          "kind",
+          "text"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "footnote",
+              "endnote"
+            ]
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "References > Insert Footnote / Endnote",
+      "vba": "InsertNote d, r, {kind}, {text}"
+    },
+    {
+      "op": "comment.insert",
+      "since": "0.1",
+      "target": "range",
+      "args": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "initials": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Review > New Comment",
+      "vba": "InsertComment d, r, {text}, {author}, {initials}"
+    },
+    {
+      "op": "comment.delete",
+      "since": "0.1",
+      "target": "document",
+      "args": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "w:id of the comment."
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Review > Delete Comment",
+      "vba": "CommentById(d, {id}).Delete"
+    },
+    {
+      "op": "revision.track",
+      "since": "0.1",
+      "target": "document",
+      "args": {
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Review > Track Changes (document setting only)",
+      "vba": "d.TrackRevisions = {enabled}"
+    },
+    {
+      "op": "revision.accept",
+      "since": "0.1",
+      "target": "range",
+      "args": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "word": "Review > Accept (selection)",
+      "vba": "r.Revisions.AcceptAll"
+    },
+    {
+      "op": "revision.reject",
+      "since": "0.1",
+      "target": "range",
+      "args": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "word": "Review > Reject (selection)",
+      "vba": "r.Revisions.RejectAll"
+    },
+    {
+      "op": "revision.accept_all",
+      "since": "0.1",
+      "target": "document",
+      "args": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "word": "Review > Accept All Changes",
+      "vba": "d.Revisions.AcceptAll"
+    },
+    {
+      "op": "revision.reject_all",
+      "since": "0.1",
+      "target": "document",
+      "args": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "word": "Review > Reject All Changes",
+      "vba": "d.Revisions.RejectAll"
+    },
+    {
+      "op": "revision.accept_id",
+      "since": "0.2",
+      "target": "document",
+      "args": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Revision w:id as reported by inspect."
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Review > Accept This Change",
+      "vba": "RevisionById(d, {id}).Accept"
+    },
+    {
+      "op": "revision.reject_id",
+      "since": "0.2",
+      "target": "document",
+      "args": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Revision w:id as reported by inspect."
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "Review > Reject This Change",
+      "vba": "RevisionById(d, {id}).Reject"
+    },
+    {
+      "op": "doc.set_properties",
+      "since": "0.1",
+      "target": "document",
+      "args": {
+        "type": "object",
+        "minProperties": 1,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "keywords": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string",
+            "description": "BCP 47 tag applied as the default editing language."
+          }
+        },
+        "additionalProperties": false
+      },
+      "word": "File > Info > Properties",
+      "vba": "d.BuiltInDocumentProperties(\"Title\") = {title}\nd.BuiltInDocumentProperties(\"Subject\") = {subject}\nd.BuiltInDocumentProperties(\"Author\") = {author}\nd.BuiltInDocumentProperties(\"Keywords\") = {keywords}\nSetDefaultLanguage d, {language}"
+    }
+  ]
+}

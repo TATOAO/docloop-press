@@ -1,0 +1,73 @@
+{
+  "fontset": "sha256:f5e39e4a5f3033a5ba4a28ee1f0f9e9c4120f832cccccdb186ec6f1823937514",
+  "packages": {
+    "fonts-arphic-bkai00mp=2.10-21build1": {
+      "bkai00mp.ttf": "4085cb4094153c1101e6cb564aa4066764e6d0c443262cb1fd8f43fa7616fe48"
+    },
+    "fonts-arphic-gbsn00lp=2.11-16build1": {
+      "gbsn00lp.ttf": "705ec2dba81eaee1208e4ed5d3ff23ab259292e8e0e163ea3de297ef1317007a"
+    },
+    "fonts-arphic-gkai00mp=2.11-16build1": {
+      "gkai00mp.ttf": "61519fb9bdda4a1a3aa02a12cbb76c2ef897ce879775d7ea2265d0a65fe54d16"
+    },
+    "fonts-arphic-uming=0.2.20080216.2-11build1": {
+      "uming.ttc": "fe952e55617275142d9cefd4d79eade4df446517b0478b2567d9bc7df49f70e2"
+    },
+    "fonts-crosextra-caladea=20200211-2": {
+      "Caladea-Bold.ttf": "ae3cb2dcbc925809dd29d2a44e9802211cab66be541bacbfc9c08c74b27c3742",
+      "Caladea-BoldItalic.ttf": "ccabaa7b7e2fdf253d2b1a5fa699dd8a3df8d835a9eb285ad82631a677eb76c0",
+      "Caladea-Italic.ttf": "4359a8e24f748b6447b1ff6d7a174febe70961d29f8bb8634b56dacd740a3deb",
+      "Caladea-Regular.ttf": "f1e899278b7b4491aba5b6a8253c4b04c050cc59b21865be5c37559a775153cd"
+    },
+    "fonts-crosextra-carlito=20230309-2": {
+      "Carlito-Bold.ttf": "bb5d20f79b82599ec72983597437373a80f2d2085fa91fc144fd74e876a594db",
+      "Carlito-BoldItalic.ttf": "b32928186c119599e03ca6a1ffc680fdcb7fac95772f4b95d989cf6cd3861517",
+      "Carlito-Italic.ttf": "0b019225e58d702bfedcbd35c21696769f8ee115cb6343f84c2f240312450d1c",
+      "Carlito-Regular.ttf": "f6418f708baede9789daef5d458c0f53d2a888af9820e8062934e504fedc6595"
+    },
+    "fonts-dejavu-core=2.37-8build1": {
+      "DejaVuSans-Bold.ttf": "e1d733afbbfce842a1b43dced0c9885a76a4e67290dc7e690c4e9b76ebfc7d23",
+      "DejaVuSans.ttf": "b4c632e3cdf9acc7f28758fb5a323c8524d7fc6660d46904d9b6cbe2809c419c",
+      "DejaVuSerif-Bold.ttf": "3f704f75238454f68a8202e5098cb0687887480dd63d3dc20b34bdbdfa9d9f3f",
+      "DejaVuSerif.ttf": "a52c2a69dfc93d0b511b98c1019a57eb3d6a62d328bdf1387f00851b02e3a315"
+    },
+    "fonts-dejavu-extra=2.37-8build1": {
+      "DejaVuSans-BoldOblique.ttf": "db536b2436d5823489aec205adfaee70629633dbe6c5c2d135ac6934e522e905",
+      "DejaVuSans-Oblique.ttf": "e6bb3d31b3afd8070753da4bac76ac6f97d99743d0bf070d7fe01336a1f1ae42",
+      "DejaVuSerif-BoldItalic.ttf": "f2c39b5964cb27d94bd4c02504cc4471f8c80571abb8df7923c51d13afdca989",
+      "DejaVuSerif-Italic.ttf": "730469e7a8dce387a760160f05e62ddf021870bd277505bbc5b250e909edeabf"
+    },
+    "fonts-freefont-ttf=20211204+svn4273-4build1": {
+      "FreeSerif.ttf": "55ec3a32b3b94995bc6063e5ff5cbe4d27cfd7b1991b53f01428a9547076c843",
+      "FreeSerifBold.ttf": "c34dbb7d840f9ca4ac1401971f4795f91c146e59f1dc628f5d33a21a9b13f1ce",
+      "FreeSerifBoldItalic.ttf": "975d55783c88d480e9e292823c0066207e8b33ee4addf0e0019954cc9d9c4674",
+      "FreeSerifItalic.ttf": "03086b0c0bf2fada911b7aeb29dc2caa7d713ac389775d5a5599ffbf05a51366"
+    },
+    "fonts-liberation=1:2.1.5-3build1": {
+      "LiberationMono-Bold.ttf": "50464e64aaadea741fb9516748aee296d570439406be11d63df22294e77ba867",
+      "LiberationMono-BoldItalic.ttf": "291872531f0e8013df602c412fc570241860e41b1fa1b7972537c27a19024d4d",
+      "LiberationMono-Italic.ttf": "35c3116d4366eb0e58494d8e432d4ee0c60c5735c7f775ffc096008bd2907c74",
+      "LiberationMono-Regular.ttf": "d18235f1e874771f4eaec3ddd6ddb4db849d334bdc6930c5c2185d9344834e62",
+      "LiberationSans-Bold.ttf": "b72c65e551d653b54217ffad0d1454ce0657e4e8d4a28bcc79e0acd2598f4bf3",
+      "LiberationSans-BoldItalic.ttf": "64263238517af60213cdb469165fc7e9acd0c09c35f4155f924a379f97125a57",
+      "LiberationSans-Italic.ttf": "4ccb79043bd3a6d131b5a53901abb21261b1417f6052b38a9fa9716a4e5a3d81",
+      "LiberationSans-Regular.ttf": "075e71be4c58beda172ecb574a799308f04c3d054c6a5b7434954d3b0f1b28d8",
+      "LiberationSerif-Bold.ttf": "bb033fae52dcbf67a55494a08829aaa788324624d72a195af7f93da3061c928f",
+      "LiberationSerif-BoldItalic.ttf": "10ec0fa22bc6f12a239d600c051752884d155997aafd19ebc24c4f4a8d2b98d0",
+      "LiberationSerif-Italic.ttf": "c1882fbb05e78537b9c39dad3c07c4f231c987a3747b20c8745737aed50cd488",
+      "LiberationSerif-Regular.ttf": "350f4ffd773cae53560c63dca3d89a5070595614fde12f772bf43feb63d81064"
+    },
+    "fonts-noto-cjk=1:20240730+repack1-1build1": {
+      "NotoSansCJK-Bold.ttc": "faa5f3656a78b2e2d450d27fe8382c778bc2b6bb5ea29c986664a6a435056ceb",
+      "NotoSansCJK-Regular.ttc": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+      "NotoSerifCJK-Bold.ttc": "1505ee3b9c0890fae6302ee0e9c6fd74d690f4a55a6ace1d9944f3f6352d622d",
+      "NotoSerifCJK-Regular.ttc": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d"
+    },
+    "fonts-opensymbol=4:102.12+LibO26.2.7.3-0ubuntu0.26.04.1": {
+      "opens___.ttf": "dcfa7a7fea8f6f7fdb541935a6a92a7501259d84e6486b20b98da0f371f64eee"
+    },
+    "fonts-wqy-microhei=0.2.0-beta-4": {
+      "wqy-microhei.ttc": "2420e8078af796b19a3f6ef13de527a1a91c1e7171eea115926c614ced1009b3"
+    }
+  }
+}

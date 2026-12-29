@@ -1,21 +1,38 @@
 # docloop-press
 
-Open-source DOCX editor and renderer for people and agents, measured against Microsoft Word.
+Open-source Word document editors and renderers for people and agents.
 
-docloop-press is the editor and renderer of [DocLoop](https://github.com/TATOAO/docloop-spec), a set of open-source projects that build a DOCX editor and renderer and improve it in a loop against Microsoft Word as the reference:
+## Choose an implementation
+
+Press is pre-alpha. Each directory has its own command, dependencies, tests and implementation manifest. Start in the directory for your input format.
+
+| Input | Implementation | What you can do |
+|---|---|---|
+| Word 97–2003 binary `.doc` | [docloop-doc](docloop-doc/README.md) | Inspect and edit a copy, render PDF or PNG pages and compare the changes offline. |
+| WordprocessingML `.docx` | [press-py](press-py/README.md) | Render paragraphs to PDF with an explicit font set. |
+
+To try the binary editor and renderer on generated documents and fonts, run these commands from the repository root with [uv](https://docs.astral.sh/uv/). On [Windows ARM64](docloop-doc/acceptance/PORTABILITY.md#windows-arm64), select x64 Python 3.12 during setup.
+
+```sh
+cd docloop-doc
+uv sync --locked
+uv run --offline --locked python -B -m unittest -v tests.test_workflow
+```
+
+For a real file, follow [Review a change](docloop-doc/README.md#review-a-change). Keep your original and check the resulting pages. The [binary DOC measurements](docloop-doc/acceptance/README.md) use publisher PDFs and are advisory. The shared renderer and editor specifications describe DOCX.
+
+## How Press fits into DocLoop
+
+[DocLoop](https://github.com/TATOAO/docloop-spec) develops document processing tools and measures layout against Microsoft Word.
 
 | Repository | Role |
 |---|---|
 | [docloop-spec](https://github.com/TATOAO/docloop-spec) | Interface specification, Word reference implementation, conformance suite |
-| [docloop-press](https://github.com/TATOAO/docloop-press) | DOCX editor and renderer for people and agents |
+| [docloop-press](https://github.com/TATOAO/docloop-press) | Document editors and renderers |
 | [docloop-loupe](https://github.com/TATOAO/docloop-loupe) | Comparator: page-by-page and content differences, down to the character |
 | [docloop-ratchet](https://github.com/TATOAO/docloop-ratchet) | Iteration loop: improves implementations against Word, one gated change at a time |
 
 Every implementation talks to the others only through the interfaces defined in [docloop-spec](https://github.com/TATOAO/docloop-spec). Several competing approaches may live here side by side, each with its own implementation ID.
-
-## Status
-
-Pre-alpha. Nothing is implemented yet.
 
 ## License
 

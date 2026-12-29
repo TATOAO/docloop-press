@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docloop.invalid/schemas/render.schema.json",
+  "title": "renderer/1: render params and result",
+  "$defs": {
+    "RenderParams": {
+      "type": "object",
+      "required": [
+        "document",
+        "outputs"
+      ],
+      "properties": {
+        "document": {
+          "$ref": "common.schema.json#/$defs/FileRef"
+        },
+        "fontset": {
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "id": {
+              "$ref": "common.schema.json#/$defs/PrefixedSha256"
+            }
+          },
+          "additionalProperties": false
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "pdf",
+              "layout",
+              "png"
+            ]
+          },
+          "minItems": 1
+        },
+        "layout_level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "dpi": {
+          "type": "integer",
+          "minimum": 18,
+          "maximum": 1200,
+          "default": 96
+        },
+        "pages": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          ]
+        },
+        "options": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/ExtKey"
+          }
+        },
+        "view": {
+          "$ref": "common.schema.json#/$defs/RenderView"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RenderResult": {
+      "type": "object",
+      "required": [
+        "pdf",
+        "page_count",
+        "view"
+      ],
+      "properties": {
+        "pdf": {
+          "$ref": "common.schema.json#/$defs/FileRef"
+        },
+        "layout": {
+          "type": "object",
+          "required": [
+            "path",
+            "level"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "$ref": "common.schema.json#/$defs/Sha256"
+            },
+            "level": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            }
+          },
+          "additionalProperties": false
+        },
+        "png": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "page",
+              "path"
+            ],
+            "properties": {
+              "page": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "path": {
+                "type": "string"
+              },
+              "sha256": {
+                "$ref": "common.schema.json#/$defs/Sha256"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "page_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "view": {
+          "$ref": "common.schema.json#/$defs/RenderView"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

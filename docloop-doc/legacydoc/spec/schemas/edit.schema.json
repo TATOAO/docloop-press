@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docloop.invalid/schemas/edit.schema.json",
+  "title": "editor/1: inspect and apply",
+  "$defs": {
+    "Scope": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/StoryTarget"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/BlockTarget"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/Range"
+        }
+      ]
+    },
+    "InspectParams": {
+      "type": "object",
+      "required": [
+        "document"
+      ],
+      "properties": {
+        "document": {
+          "$ref": "common.schema.json#/$defs/FileRef"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "detail": {
+          "enum": [
+            "outline",
+            "text",
+            "format"
+          ],
+          "default": "outline"
+        },
+        "view": {
+          "$ref": "common.schema.json#/$defs/Projection"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Block": {
+      "type": "object",
+      "required": [
+        "type",
+        "path"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "p",
+            "tbl"
+          ]
+        },
+        "path": {
+          "$ref": "common.schema.json#/$defs/BlockPath"
+        },
+        "pid": {
+          "$ref": "common.schema.json#/$defs/ParaId"
+        },
+        "style": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "para": {
+          "type": "object",
+          "description": "Effective paragraph properties; keys match para.set args."
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "start",
+              "end"
+            ],
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "char": {
+                "type": "object",
+                "description": "Effective character properties; keys match char.set args."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Block"
+          }
+        },
+        "revisions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Revision"
+          }
+        },
+        "map": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "description": "[view_offset, canonical_offset, length] segments when inspect.view is not canonical."
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "InspectResult": {
+      "type": "object",
+      "required": [
+        "stories"
+      ],
+      "properties": {
+        "stories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "story",
+              "blocks"
+            ],
+            "properties": {
+              "story": {
+                "$ref": "common.schema.json#/$defs/Story"
+              },
+              "blocks": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Block"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "settings": {
+          "type": "object",
+          "properties": {
+            "track_revisions": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Target": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/Anchor"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/SpanRange"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/AnchorRange"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/BlockTarget"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/FindSelector"
+        }
+      ]
+    },
+    "Op": {
+      "type": "object",
+      "required": [
+        "op"
+      ],
+      "properties": {
+        "op": {
+          "type": "string",
+          "pattern": "^([a-z]+(\\.[a-z_]+)+|x-[a-z0-9-]+\\.[a-z_.]+)$"
+        },
+        "target": {
+          "$ref": "#/$defs/Target"
+        },
+        "args": {
+          "type": "object"
+        },
+        "expect": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            },
+            "pid": {
+              "$ref": "common.schema.json#/$defs/ParaId"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "ApplyParams": {
+      "type": "object",
+      "required": [
+        "document",
+        "ops",
+        "output"
+      ],
+      "properties": {
+        "document": {
+          "$ref": "common.schema.json#/$defs/FileRef"
+        },
+        "ops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Op"
+          },
+          "minItems": 1
+        },
+        "output": {
+          "type": "string"
+        },
+        "atomic": {
+          "type": "boolean",
+          "default": true
+        },
+        "dry_run": {
+          "type": "boolean",
+          "default": false
+        },
+        "track": {
+          "type": "object",
+          "required": [
+            "author",
+            "date"
+          ],
+          "properties": {
+            "author": {
+              "type": "string",
+              "minLength": 1
+            },
+            "date": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "ApplyResult": {
+      "type": "object",
+      "required": [
+        "results"
+      ],
+      "properties": {
+        "output": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "common.schema.json#/$defs/FileRef"
+            }
+          ]
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "index",
+              "status"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "status": {
+                "enum": [
+                  "ok",
+                  "skipped",
+                  "error"
+                ]
+              },
+              "resolved": {
+                "$ref": "#/$defs/Target"
+              },
+              "after": {
+                "$ref": "#/$defs/Target"
+              },
+              "error": {
+                "$ref": "common.schema.json#/$defs/Error"
+              },
+              "revisions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

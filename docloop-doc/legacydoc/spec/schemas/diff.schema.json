@@ -1,0 +1,474 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docloop.invalid/schemas/diff.schema.json",
+  "title": "comparator/1: compare params, result and report.json",
+  "$defs": {
+    "RenderBundle": {
+      "type": "object",
+      "required": [
+        "kind",
+        "pdf"
+      ],
+      "properties": {
+        "kind": {
+          "const": "render_bundle"
+        },
+        "pdf": {
+          "$ref": "common.schema.json#/$defs/FileRef"
+        },
+        "layout": {
+          "$ref": "common.schema.json#/$defs/FileRef"
+        },
+        "document": {
+          "$ref": "common.schema.json#/$defs/FileRef"
+        },
+        "view": {
+          "$ref": "common.schema.json#/$defs/RenderView"
+        }
+      },
+      "additionalProperties": false
+    },
+    "DocxSide": {
+      "type": "object",
+      "required": [
+        "kind",
+        "document"
+      ],
+      "properties": {
+        "kind": {
+          "const": "docx"
+        },
+        "document": {
+          "$ref": "common.schema.json#/$defs/FileRef"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MetricName": {
+      "anyOf": [
+        {
+          "enum": [
+            "page_count_delta",
+            "page_break_agreement",
+            "line_break_agreement",
+            "first_divergence_rank",
+            "glyph_offset_pt",
+            "text_cer",
+            "pixel_diff_ratio",
+            "ssim_min",
+            "visual_region_count",
+            "revision_agreement"
+          ]
+        },
+        {
+          "$ref": "common.schema.json#/$defs/ExtKey"
+        }
+      ]
+    },
+    "CompareParams": {
+      "type": "object",
+      "required": [
+        "mode",
+        "left",
+        "right"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "render",
+            "content"
+          ]
+        },
+        "left": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/RenderBundle"
+            },
+            {
+              "$ref": "#/$defs/DocxSide"
+            }
+          ]
+        },
+        "right": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/RenderBundle"
+            },
+            {
+              "$ref": "#/$defs/DocxSide"
+            }
+          ]
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MetricName"
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dpi": {
+          "type": "integer",
+          "minimum": 18,
+          "maximum": 1200
+        },
+        "tolerance": {
+          "type": "object",
+          "properties": {
+            "position_pt": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": true
+        },
+        "options": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/ExtKey"
+          }
+        },
+        "redline": {
+          "type": "object",
+          "required": [
+            "author",
+            "date"
+          ],
+          "properties": {
+            "author": {
+              "type": "string",
+              "minLength": 1
+            },
+            "date": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "granularity": {
+              "enum": [
+                "word",
+                "char"
+              ],
+              "default": "word"
+            },
+            "base": {
+              "enum": [
+                "right",
+                "left"
+              ],
+              "default": "right"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "render"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "left": {
+                "$ref": "#/$defs/RenderBundle"
+              },
+              "right": {
+                "$ref": "#/$defs/RenderBundle"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "content"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "left": {
+                "$ref": "#/$defs/DocxSide"
+              },
+              "right": {
+                "$ref": "#/$defs/DocxSide"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outputs": {
+                "contains": {
+                  "const": "redline.docx"
+                }
+              }
+            },
+            "required": [
+              "outputs"
+            ]
+          },
+          "then": {
+            "required": [
+              "redline"
+            ],
+            "properties": {
+              "mode": {
+                "const": "content"
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "CompareResult": {
+      "type": "object",
+      "required": [
+        "report"
+      ],
+      "properties": {
+        "report": {
+          "$ref": "common.schema.json#/$defs/FileRef"
+        },
+        "html": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "common.schema.json#/$defs/FileRef"
+            }
+          ]
+        },
+        "redline": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "common.schema.json#/$defs/FileRef"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "MetricValue": {
+      "type": "object",
+      "required": [
+        "value"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "p95": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "per_page": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "DiffKind": {
+      "anyOf": [
+        {
+          "enum": [
+            "content.insert",
+            "content.delete",
+            "content.replace",
+            "content.move",
+            "format.char",
+            "format.para",
+            "format.style",
+            "structure.table",
+            "structure.section",
+            "structure.object",
+            "revision.insert",
+            "revision.delete",
+            "revision.change",
+            "comment.insert",
+            "comment.delete",
+            "comment.change",
+            "layout.page_count",
+            "layout.page_break",
+            "layout.line_break",
+            "layout.position",
+            "visual.region"
+          ]
+        },
+        {
+          "$ref": "common.schema.json#/$defs/ExtKey"
+        }
+      ]
+    },
+    "Diff": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "level",
+        "severity",
+        "confidence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/DiffKind"
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "severity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "root_cause": {
+          "type": "boolean"
+        },
+        "caused_by": {
+          "type": "string"
+        },
+        "left": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "common.schema.json#/$defs/PageLocation"
+            }
+          ]
+        },
+        "right": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "common.schema.json#/$defs/PageLocation"
+            }
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Report": {
+      "type": "object",
+      "required": [
+        "schema",
+        "mode",
+        "left",
+        "right",
+        "metrics",
+        "diffs"
+      ],
+      "properties": {
+        "schema": {
+          "const": "docloop.diff/1"
+        },
+        "mode": {
+          "enum": [
+            "render",
+            "content"
+          ]
+        },
+        "left": {
+          "$ref": "#/$defs/SideSummary"
+        },
+        "right": {
+          "$ref": "#/$defs/SideSummary"
+        },
+        "metrics": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/MetricName"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/MetricValue"
+          }
+        },
+        "first_divergence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "diffs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Diff"
+          }
+        },
+        "view": {
+          "$ref": "common.schema.json#/$defs/RenderView"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "SideSummary": {
+      "type": "object",
+      "required": [
+        "sha256"
+      ],
+      "properties": {
+        "sha256": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "page_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

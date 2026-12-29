@@ -1,0 +1,42 @@
+{
+  "schema": "docloop.impl/1",
+  "id": "docloop-doc",
+  "version": "0.2.0",
+  "role": "candidate",
+  "implements": {"renderer": "1", "editor": "1", "comparator": "1"},
+  "entry": {"run": ["python", "-B", "-m", "legacydoc"]},
+  "capabilities": {
+    "renderer": {
+      "outputs": ["pdf", "png"],
+      "max_layout_level": 0,
+      "views": {"revisions": ["final", "original"], "comments": false},
+      "features": {
+        "supported": ["w:p", "w:t", "w:tbl", "w:drawing", "w:headerReference", "w:footerReference", "w:sectPr", "x-docloop-doc.ms-doc"]
+      }
+    },
+    "editor": {
+      "catalog_version": "0.2",
+      "ops": [
+        "text.insert", "text.replace", "text.delete", "text.replace_all",
+        "char.set", "para.set", "para.insert", "para.split", "table.cell_text", "break.insert"
+      ],
+      "selectors": ["anchor", "range", "block", "find"],
+      "detail": ["outline", "text", "format"],
+      "views": ["canonical", "final", "original"],
+      "tracked": false
+    },
+    "comparator": {
+      "modes": ["render"],
+      "inputs": ["render_bundle"],
+      "min_layout_level": 0,
+      "metrics": ["page_count_delta", "pixel_diff_ratio", "visual_region_count"],
+      "outputs": ["report.json", "index.html"]
+    }
+  },
+  "determinism": {"deterministic": false, "seeded": true},
+  "requirements": {"network": false, "gpu": "none"},
+  "owners": ["@TATOAO"],
+  "license": "Apache-2.0",
+  "x-docloop-doc.formats": ["application/msword"],
+  "x-docloop-doc.compare": ["compare", "LEFT.doc", "RIGHT.doc", "--out", "OUT"]
+}

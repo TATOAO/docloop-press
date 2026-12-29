@@ -1,0 +1,313 @@
+{
+  "registration_sha256": "baea0c88e8e4a98a30ef59590cec195fd16527058bb6f5206a9e42137cd5c2f6",
+  "selection_sha256": "d949957cb1ca863ff94e9b5157a924297c0f8fadccb02a37d5fd77a8c134f715",
+  "frozen_utc": "2026-12-27T10:08:14+00:00",
+  "cases": {
+    "us-hi-area": {
+      "position": 2,
+      "issuer": "Hawaii Commission on Water Resource Management",
+      "language": "en",
+      "index": "https://dlnr.hawaii.gov/cwrm/info/forms/",
+      "doc": {
+        "url": "https://files.hawaii.gov/dlnr/cwrm/forms/PWMAA.doc",
+        "bytes": 71680,
+        "sha256": "6c0a4b410841682b83f21953504ba098a7174e92b6204248b2a1ba4227ead724"
+      },
+      "pdf": {
+        "url": "https://files.hawaii.gov/dlnr/cwrm/forms/PWMAA.pdf",
+        "bytes": 25130,
+        "sha256": "77c2073fcedb9056cd65d942c5dcc37bd2359c27bbadf522a6d7722fcedfced8",
+        "pages": 2
+      }
+    },
+    "tw-tcu-add-drop": {
+      "position": 3,
+      "issuer": "Tzu Chi University, Office of Academic Affairs",
+      "language": "zh-Hant",
+      "index": "https://academic.tcu.edu.tw/?page_id=2648",
+      "doc": {
+        "url": "https://academic.tcu.edu.tw/wp-content/uploads/2025/02/%E5%8A%A0%E9%80%80%E9%81%B8%E5%96%AE11309%E6%9C%88%E6%96%B0%E7%89%88.doc",
+        "bytes": 72192,
+        "sha256": "eb126c9ca386768fe05c00cd010cd57c9e04ab1f4f7dbf0d5717d777764481a0"
+      },
+      "pdf": {
+        "url": "https://academic.tcu.edu.tw/wp-content/uploads/2025/02/%E5%8A%A0%E9%80%80%E9%81%B8%E5%96%AE11309%E6%9C%88%E6%96%B0%E7%89%88.pdf",
+        "bytes": 205585,
+        "sha256": "f37a50402832501be615960798577511b76544ad108e2e75c378649c0de0dbb8",
+        "pages": 1
+      }
+    },
+    "jp-shirataka-license": {
+      "position": 4,
+      "issuer": "Town of Shirataka, Yamagata",
+      "language": "ja",
+      "index": "https://www.town.shirataka.lg.jp/1638.htm",
+      "doc": {
+        "url": "https://www.town.shirataka.lg.jp/secure/4435/302_sinseisho.doc",
+        "bytes": 32768,
+        "sha256": "f5d5677f0ca6f52c5e99e4a048895dae8bda1759bb7505c9ce4e4f87cd2af7be"
+      },
+      "pdf": {
+        "url": "https://www.town.shirataka.lg.jp/secure/4435/302_sinseisho.pdf",
+        "bytes": 75368,
+        "sha256": "f94c3efc1e3e50ea3941bcd778eafe2dede979af8ca196f9b94a8bb6eaf76086",
+        "pages": 1
+      }
+    },
+    "us-wa-judgment": {
+      "position": 5,
+      "issuer": "Washington State Courts",
+      "language": "en",
+      "index": "https://www.courts.wa.gov/forms/?fa=forms.static&staticID=14",
+      "doc": {
+        "url": "https://www.courts.wa.gov/forms/documents/All%20Cases%2001_0100.doc",
+        "bytes": 33792,
+        "sha256": "5e25efed4b4e03fa2f0e712465a5d93b17c49c45d00a08345a44555d2ab033ba"
+      },
+      "pdf": {
+        "url": "https://www.courts.wa.gov/forms/documents/All%20Cases%2001_0100.pdf",
+        "bytes": 533038,
+        "sha256": "01e05ad381a854dfd088935f23bd4a655734507355cb91d7e712d6de410edb12",
+        "pages": 1
+      }
+    },
+    "us-in-action": {
+      "position": 7,
+      "issuer": "Indiana Department of Natural Resources, Division of Oil and Gas",
+      "language": "en",
+      "index": "https://www.in.gov/dnr/oil-and-gas/permits-and-forms/oil-and-gas-forms/",
+      "doc": {
+        "url": "https://www.in.gov/dA/bb5e82fa26/gcorrect.doc?language_id=1",
+        "bytes": 109056,
+        "sha256": "2f1e61ae9b682be52713be1a0d0f00bc5ab2e0432ba2805f3473260a19a9b214"
+      },
+      "pdf": {
+        "url": "https://www.in.gov/dA/4e2de98210/gcorrect.pdf?language_id=1",
+        "bytes": 29773,
+        "sha256": "c329a4f0e24fd06020c3b7af0e57fb2c1d3a7d22f19000ff1de36b1cf5ae699a",
+        "pages": 1
+      }
+    },
+    "tw-qianzhen-authorization": {
+      "position": 8,
+      "issuer": "Qianzhen Household Registration Office, Kaohsiung",
+      "language": "zh-Hant",
+      "index": "https://chience-house.kcg.gov.tw/News_Content.aspx?n=E7BD17A5E2B76571&s=909D55F6A1587F4C&sms=0A9203C2845C1437",
+      "doc": {
+        "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/231/relfile/15149/30484/937c30bc-0c41-4ddc-b838-363150fbed00.doc",
+        "bytes": 51712,
+        "sha256": "904d25115df004b61b982ff22cea8c4f99258626d738e79c6a38470da6b491a9"
+      },
+      "pdf": {
+        "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/231/relfile/15149/30484/937c30bc-0c41-4ddc-b838-363150fbed00.pdf",
+        "bytes": 95754,
+        "sha256": "34c8fa63036c0cc79c70881a547b8704016e9bf1f0c4230ac4744dee199dea31",
+        "pages": 1
+      }
+    },
+    "us-nv-amendment": {
+      "position": 9,
+      "issuer": "Nevada Division of Environmental Protection",
+      "language": "en",
+      "index": "https://ndep.nv.gov/air/permitting/air-permit-forms-and-resources",
+      "doc": {
+        "url": "https://ndep.nv.gov/uploads/air-permitting-docs/260813-admin-amend-doc.doc",
+        "bytes": 127488,
+        "sha256": "6949b2414c1c3cc81a5067c184c693d25f2b73174142c9f4dbdabecf4e622a06"
+      },
+      "pdf": {
+        "url": "https://ndep.nv.gov/uploads/air-permitting-docs/260813-admin-amend-pdf.pdf",
+        "bytes": 242282,
+        "sha256": "07e4850c277e294e9311eba9036f49db8e211debfed803298b2decb0cc644c2a",
+        "pages": 6
+      }
+    },
+    "tw-jente-request": {
+      "position": 10,
+      "issuer": "仁德醫護管理專科學校, 電子資訊組",
+      "language": "zh-Hant",
+      "index": "https://cc.jente.edu.tw/%E8%A1%A8%E5%96%AE%E4%B8%8B%E8%BC%89/",
+      "doc": {
+        "url": "https://cc.jente.edu.tw/wp-content/uploads/sites/69/2025/08/jente-is-d-030_v1.1.doc",
+        "bytes": 56320,
+        "sha256": "b6ab62cec6c1a8ed6b8db5a58c2000b3d9a9e7329247612173c93e2c558ac394"
+      },
+      "pdf": {
+        "url": "https://cc.jente.edu.tw/wp-content/uploads/sites/69/2025/08/jente-is-d-030_v1.1.pdf",
+        "bytes": 95266,
+        "sha256": "3d10e8fc9fc73a9fc0bf53dee932a53f9ef03e5b1c76892b6c3e37a18f7ecf0c",
+        "pages": 1
+      }
+    },
+    "us-ok-mailing": {
+      "position": 11,
+      "issuer": "Oklahoma Corporation Commission, Oil and Gas Conservation Division",
+      "language": "en",
+      "index": "https://oklahoma.gov/occ/divisions/oil-gas/ogcd-forms/ogcd-paper-forms.html",
+      "doc": {
+        "url": "https://oklahoma.gov/content/dam/ok/en/occ/documents/og/affmaildis06.doc",
+        "bytes": 25088,
+        "sha256": "6ba370c9da177ea6b1ef5abadf95a7f051384047ef5428fa8a2c4ed7d746fb23"
+      },
+      "pdf": {
+        "url": "https://oklahoma.gov/content/dam/ok/en/occ/documents/og/affmaildis06.pdf",
+        "bytes": 73210,
+        "sha256": "a26a458fdbe67ed1b44ff95324c4d0825db3ee1c9c6cafb2ec92ac7d4bf32579",
+        "pages": 1
+      }
+    },
+    "jp-tamura-incident": {
+      "position": 12,
+      "issuer": "City of Tamura, Fukushima",
+      "language": "ja",
+      "index": "https://www.city.tamura.lg.jp/soshiki/15/kaigo-shinseihonmono_1.html",
+      "doc": {
+        "url": "https://www.city.tamura.lg.jp/uploaded/attachment/17325.doc",
+        "bytes": 58368,
+        "sha256": "5cc163338c2028fb159a0626720759fdd5cbc991717e8e191d13c4dfd9318795"
+      },
+      "pdf": {
+        "url": "https://www.city.tamura.lg.jp/uploaded/attachment/17326.pdf",
+        "bytes": 133111,
+        "sha256": "689a3a88eb81e28a0e085fd2e30409b402cb50618e03d25444734f4a30a1e926",
+        "pages": 1
+      }
+    },
+    "us-ut-costs": {
+      "position": 13,
+      "issuer": "United States District Court for the District of Utah",
+      "language": "en",
+      "index": "https://www.utd.uscourts.gov/forms/all-forms/other",
+      "doc": {
+        "url": "https://www.utd.uscourts.gov/sites/utd/files/forms/AO_133.doc",
+        "bytes": 193024,
+        "sha256": "5a865b64e69578b558064154d8289206b7a2a22c4f6cab9d43de98374271311b"
+      },
+      "pdf": {
+        "url": "https://www.utd.uscourts.gov/sites/utd/files/forms/AO_133.pdf",
+        "bytes": 276135,
+        "sha256": "d9b7dda2e53c58bfbd0836bfbf6d2f99f6c3853f0503b3a6077c8d5a2ff889c8",
+        "pages": 2
+      }
+    },
+    "hk-dh-appeal": {
+      "position": 14,
+      "issuer": "Department of Health, Hong Kong",
+      "language": "zh-Hant",
+      "index": "https://www.dh.gov.hk/textonly/chs/useful/useful_forms/useful_forms.html",
+      "doc": {
+        "url": "https://www.dh.gov.hk/tc_chi/useful/useful_hot_exemption/files/202003_HOT_Appeal_Specified_Form.doc",
+        "bytes": 118784,
+        "sha256": "ace87ba773719fb9f808530d25363e791f52f8c915cd552f030ab81c72af880f"
+      },
+      "pdf": {
+        "url": "https://www.dh.gov.hk/tc_chi/useful/useful_hot_exemption/files/202003_HOT_appeal_form.pdf",
+        "bytes": 683962,
+        "sha256": "9ebe58b17e9a10302c34acd42541f6055aa3410a3df9b31efbd15c6f3cc3baa5",
+        "pages": 5
+      }
+    },
+    "us-de-service": {
+      "position": 15,
+      "issuer": "United States Bankruptcy Court for the District of Delaware",
+      "language": "en",
+      "index": "https://www.deb.uscourts.gov/forms/summons-and-notice",
+      "doc": {
+        "url": "https://www.deb.uscourts.gov/sites/deb/files/forms/localform108cos.doc",
+        "bytes": 22528,
+        "sha256": "d8d67c07a2e7c70e73ab1e19e456d8738354a5df840eb88e4145233be1856e30"
+      },
+      "pdf": {
+        "url": "https://www.deb.uscourts.gov/sites/deb/files/forms/localform108cos.pdf",
+        "bytes": 17781,
+        "sha256": "5a3619da0825c3675b9d8d693602487a5b047de2154f28a9f18bbdc11c5423be",
+        "pages": 1
+      }
+    },
+    "us-ok-fees": {
+      "position": 16,
+      "issuer": "Oklahoma Abstractors Board",
+      "language": "en",
+      "index": "https://oklahoma.gov/abstractor/forms.html",
+      "doc": {
+        "url": "https://oklahoma.gov/content/dam/ok/en/abstractors/documents/forms/Form%20No.%20015%20Fee%20Schedule%20-%20Page-Based%20revised%20041525.doc",
+        "bytes": 65536,
+        "sha256": "945b627db2211d61bfd0f23802bcd54d51cc663ee2caf66fe91d2cd72966a46e"
+      },
+      "pdf": {
+        "url": "https://oklahoma.gov/content/dam/ok/en/abstractors/documents/forms/Form%20No.%20015%20Fee%20Schedule%20-%20Page-Based%20revised%20041525.pdf",
+        "bytes": 211930,
+        "sha256": "a19b2e1bad6719676bcab55af9136c787f1cf9393f7848b30762bf654d3c1922",
+        "pages": 2
+      }
+    },
+    "tw-tcu-intercollege": {
+      "position": 18,
+      "issuer": "Tzu Chi University, Office of Academic Affairs",
+      "language": "zh-Hant",
+      "index": "https://academic.tcu.edu.tw/?page_id=2648",
+      "doc": {
+        "url": "https://academic.tcu.edu.tw/wp-content/uploads/2025/02/%E6%A0%A1%E9%9A%9B%E9%81%B8%E8%AA%B2%E7%94%B3%E8%AB%8B%E8%A1%A8%E6%9C%AC%E6%A0%A1%E5%AD%B8%E7%94%9F.doc",
+        "bytes": 45568,
+        "sha256": "dda395ac7d718b5d9c64a97f15fa1bd4b2ac6754472cbb03ce44b83c9eddf53a"
+      },
+      "pdf": {
+        "url": "https://academic.tcu.edu.tw/wp-content/uploads/2025/02/%E6%A0%A1%E9%9A%9B%E9%81%B8%E8%AA%B2%E7%94%B3%E8%AB%8B%E8%A1%A8%E6%9C%AC%E6%A0%A1%E5%AD%B8%E7%94%9F.pdf",
+        "bytes": 215507,
+        "sha256": "713f661edf3c1641426f24f9e329dd270a26f07a1ad01a533d9e109adfee19d5",
+        "pages": 1
+      }
+    },
+    "us-hi-transfer": {
+      "position": 19,
+      "issuer": "Hawaii Commission on Water Resource Management",
+      "language": "en",
+      "index": "https://dlnr.hawaii.gov/cwrm/info/forms/",
+      "doc": {
+        "url": "https://files.hawaii.gov/dlnr/cwrm/forms/RTWUP.doc",
+        "bytes": 94720,
+        "sha256": "44c828e0c8e4179ea0436c2170d3d3af3a0a71dd6c59bfa38ed41f543f4663f6"
+      },
+      "pdf": {
+        "url": "https://files.hawaii.gov/dlnr/cwrm/forms/RTWUP.pdf",
+        "bytes": 28032,
+        "sha256": "4e636e8d6b21d0cde8a33ce3194c06b1768bc8c2986e87db8c79234ce10b762c",
+        "pages": 1
+      }
+    },
+    "jp-shirataka-change": {
+      "position": 20,
+      "issuer": "Town of Shirataka, Yamagata",
+      "language": "ja",
+      "index": "https://www.town.shirataka.lg.jp/1638.htm",
+      "doc": {
+        "url": "https://www.town.shirataka.lg.jp/secure/4435/301_todokedesho.doc",
+        "bytes": 31232,
+        "sha256": "85c7a9788dc3d6c0100741a3c9e10759f5f6713b930c48458df20a1917fec87d"
+      },
+      "pdf": {
+        "url": "https://www.town.shirataka.lg.jp/secure/4435/301_todokedesho.pdf",
+        "bytes": 52419,
+        "sha256": "674f05d4ed7958cb2c4352c8e2b5031a3965143e4d66ad315b9fd0e30b83096b",
+        "pages": 1
+      }
+    },
+    "us-in-alternate": {
+      "position": 21,
+      "issuer": "Indiana Department of Natural Resources, Division of Oil and Gas",
+      "language": "en",
+      "index": "https://www.in.gov/dnr/oil-and-gas/permits-and-forms/oil-and-gas-forms/",
+      "doc": {
+        "url": "https://www.in.gov/dA/2834ac3fc0/plugreq.doc?language_id=1",
+        "bytes": 128000,
+        "sha256": "8e4f73047b4d899f2e441e26f2ae0d0c186c164d71ebb089a8ed454ff0c6dd00"
+      },
+      "pdf": {
+        "url": "https://www.in.gov/dA/6e7a230002/plugreq.pdf?language_id=1",
+        "bytes": 64844,
+        "sha256": "edab7b395475081602e2e77adc1912a5573ca79aa02b3e26b745b86902cc74d9",
+        "pages": 1
+      }
+    }
+  }
+}
