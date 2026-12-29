@@ -1,0 +1,347 @@
+{
+  "registration_sha256": "572f3ed3597ef151aece22af3b30c33680a9e740bc3aad9b9274578b97738f4a",
+  "selection_sha256": "b90fa6c65d14ee4152122cfdbb754545f37be92ff37aee9fd23e7fef5fa18716",
+  "frozen_utc": "2026-12-27T08:23:22+00:00",
+  "cases": {
+    "cn-sport": {
+      "position": 1,
+      "issuer": "General Administration of Sport of China",
+      "language": "zh-Hans",
+      "index": "https://www.sport.gov.cn/n315/n9041/n10474/c589660/content.html",
+      "doc": {
+        "url": "https://www.sport.gov.cn/n315/n9041/n10474/c589660/part/27875973.doc",
+        "bytes": 40960,
+        "sha256": "d37ec1c6e5e9136e4c935bf9d7a5d5c86f49ad71543eca3330b0636c2b82b6ea"
+      },
+      "pdf": {
+        "url": "https://www.sport.gov.cn/n315/n9041/n10474/c589660/part/27875972.pdf",
+        "bytes": 105140,
+        "sha256": "f23c26a52a026cc28e6373d6eb0041c1c2ec59f290d4c78736ac676a82221e02",
+        "pages": 1
+      }
+    },
+    "tw-ntbna": {
+      "position": 3,
+      "issuer": "National Taxation Bureau of the Northern Area, Ministry of Finance, Taiwan",
+      "language": "zh-Hant",
+      "index": "https://www.ntbna.gov.tw/multiplehtml/381fafe7cb9f407c8b4f2008ef242e17",
+      "doc": {
+        "url": "https://www.ntbna.gov.tw/download/169805bc1c60000069fdb9d120c61025_2",
+        "bytes": 39936,
+        "sha256": "ef6ed65162554192ac5b7c9b9e9d7c02cd7907b5571a4d25301283c81c22e89f"
+      },
+      "pdf": {
+        "url": "https://www.ntbna.gov.tw/download/169805c8a6500000fcc42ff5e89f41de_2",
+        "bytes": 90356,
+        "sha256": "0dc6bbbb236ed0bf3c7ddbdf328698eaad95ec59f87ce0d85673e7a5246b86d5",
+        "pages": 2
+      }
+    },
+    "au-3b": {
+      "position": 7,
+      "issuer": "New South Wales Uniform Civil Procedure Rules",
+      "language": "en",
+      "index": "https://ucprforms.nsw.gov.au/",
+      "doc": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/doc/ucpr_form_3b_v6.doc",
+        "bytes": 123904,
+        "sha256": "6ec0e6cb5a6c0f8e6b154e9ee380d8cd6e7bab1b604c22c0895b427b9a8d248e"
+      },
+      "pdf": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/pdf/ucpr_form_3b_v6.pdf",
+        "bytes": 151432,
+        "sha256": "6a960d43bd4733a89eb69f37e86a62470a64e5ee4dcba082b13e62e7aebf409d",
+        "pages": 7
+      }
+    },
+    "tw-agent": {
+      "position": 8,
+      "issuer": "Anle District Household Registration Office, Keelung",
+      "language": "zh-Hant",
+      "index": "https://www.anle-house.klcg.gov.tw/tw/anlehouse/608.html",
+      "doc": {
+        "url": "https://www.anle-house.klcg.gov.tw/wSite/public/Attachment/00803/f1598334236083.doc",
+        "bytes": 43008,
+        "sha256": "b4cdba056b1e2d07bbc3dd462342422488a6d96066d35dbf349ac5e8ee1457ac"
+      },
+      "pdf": {
+        "url": "https://www.anle-house.klcg.gov.tw/wSite/public/Attachment/00803/f1598334235973.pdf",
+        "bytes": 84622,
+        "sha256": "9bdb9257ceaa82c988007c1ed5beb3cf6352714b5fe21b71fbeb7a1cd9744da4",
+        "pages": 1
+      }
+    },
+    "ca-51b-en": {
+      "position": 9,
+      "issuer": "Ontario Court Services",
+      "language": "en",
+      "index": "https://ontariocourtforms.on.ca/en/rules-of-civil-procedure-forms/",
+      "doc": {
+        "url": "https://ontariocourtforms.on.ca/static/media/uploads/courtforms/civil/51b/RCP_E_51B_0707.doc",
+        "bytes": 19456,
+        "sha256": "b299d0b1658d83e7cd4bd73db282e700e116fa02f44158b3e0633bc561837906"
+      },
+      "pdf": {
+        "url": "https://ontariocourtforms.on.ca/static/media/uploads/courtforms/civil/51b/rcp-51b-e.pdf",
+        "bytes": 517258,
+        "sha256": "d58fff63000adcb75294d5db62c2ca90b2cee007f16cb565a082d5fef924157e",
+        "pages": 1
+      }
+    },
+    "jp-progress": {
+      "position": 11,
+      "issuer": "Japan Water Agency",
+      "language": "ja",
+      "index": "https://www.water.go.jp/honsya/honsya/keiyaku/service/kyoutu/doboku.html",
+      "doc": {
+        "url": "https://www.water.go.jp/honsya/honsya/keiyaku/service/kyoutu/pdf/doboku/H251014.doc",
+        "bytes": 38912,
+        "sha256": "b30c198636d6937581a743f16948d6c570d73bc1adb9b6d4fb35e68078022581"
+      },
+      "pdf": {
+        "url": "https://www.water.go.jp/honsya/honsya/keiyaku/service/kyoutu/pdf/doboku/H251014.pdf",
+        "bytes": 41643,
+        "sha256": "f9a4ffc0ccbae5cfa40997dd7c88fa7dedc02a9e3a135a0aba51c1728b672483",
+        "pages": 1
+      }
+    },
+    "au-55": {
+      "position": 12,
+      "issuer": "New South Wales Uniform Civil Procedure Rules",
+      "language": "en",
+      "index": "https://ucprforms.nsw.gov.au/",
+      "doc": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/doc/ucpr_form_55_v1.doc",
+        "bytes": 118272,
+        "sha256": "93df24569b0bbe7d137c633f13a36a4d895fb0035366b146a5bf0f16efc36766"
+      },
+      "pdf": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/pdf/ucpr_form_55_v1.pdf",
+        "bytes": 26481,
+        "sha256": "c93e06d2caa9de0a5f82f438556b3b9dad73bc17a2696e0ea7ff90f10ae80d5f",
+        "pages": 5
+      }
+    },
+    "tw-gueiren": {
+      "position": 13,
+      "issuer": "Gueiren Household Registration Office, Tainan",
+      "language": "zh-Hant",
+      "index": "https://web.tainan.gov.tw/gueiren/cp.aspx?n=42587&s=15803",
+      "doc": {
+        "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMi9GUzAxLzc3L3JlbGZpbGUvOTEwMy8xNTgwMy83ZmMyMDU4NC1kNDNiLTQ2ZGEtOGU0MC02Mzg2MTE2NjY4ZGIuZG9j&n=5qqU5qGI5oeJ55So55Sz6KuL5pu4LmRvYw%3d%3d",
+        "bytes": 54784,
+        "sha256": "49861295c2b64c09bca8c68d3413a23d4a1cc1a80a8738bfd2cf129b3aa6bf9a"
+      },
+      "pdf": {
+        "url": "https://w3fs.tainan.gov.tw/Download.ashx?u=LzAwMi9GUzAxLzc3L3JlbGZpbGUvOTEwMy8xNTgwMy8yNTNiOTg2ZS02NTc2LTQ4YTYtOTkwNC04ZGVhMWI4ZjA0YzAucGRm&n=5qqU5qGI5oeJ55So55Sz6KuL5pu4LnBkZg%3d%3d",
+        "bytes": 76631,
+        "sha256": "9c5149074697b96675be1d4be9a31955fbe0a81a1dda0a9286598934b77b70b6",
+        "pages": 2
+      }
+    },
+    "hk-dcs": {
+      "position": 14,
+      "issuer": "Hong Kong Electrical and Mechanical Services Department",
+      "language": "en",
+      "index": "https://www.emsd.gov.hk/tc/energy_efficiency/DCS_in_HK/guidelines_forms/index.html",
+      "doc": {
+        "url": "https://www.emsd.gov.hk/filemanager/en/content_737/DCS_Application_Form_For_Gov_Users.doc",
+        "bytes": 92160,
+        "sha256": "f66911c2d8426d5f66268cb166ba3b9484131f02361198a384877e1aded3de60"
+      },
+      "pdf": {
+        "url": "https://www.emsd.gov.hk/filemanager/en/content_737/DCS_Application_Form_Gov_users.pdf",
+        "bytes": 206047,
+        "sha256": "8c9a17c6a896d54ef93bf45eced4816a23661991edcd39c882aa932b7dd62a64",
+        "pages": 2
+      }
+    },
+    "au-150": {
+      "position": 16,
+      "issuer": "New South Wales Uniform Civil Procedure Rules",
+      "language": "en",
+      "index": "https://ucprforms.nsw.gov.au/",
+      "doc": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/doc/UCPR_form_150_v2.doc",
+        "bytes": 200192,
+        "sha256": "f58b189028f29478a9a5044b97cebbcb2f020607117d1ff0ba12de34174a0988"
+      },
+      "pdf": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/pdf/UCPR_form_150_v2.pdf",
+        "bytes": 282861,
+        "sha256": "5c75ee273f7ae4fc0b20db5d15343f17dfe097ac5cd94a3b72c245399f2ae402",
+        "pages": 10
+      }
+    },
+    "tw-seal": {
+      "position": 18,
+      "issuer": "Anle District Household Registration Office, Keelung",
+      "language": "zh-Hant",
+      "index": "https://www.anle-house.klcg.gov.tw/tw/anlehouse/608.html",
+      "doc": {
+        "url": "https://www.anle-house.klcg.gov.tw/wSite/public/Attachment/00803/f1598334153211.doc",
+        "bytes": 39936,
+        "sha256": "9a3c3087a487be270851509549b2fd3f94905b57217d43b5ce3c91dbd12206fa"
+      },
+      "pdf": {
+        "url": "https://www.anle-house.klcg.gov.tw/wSite/public/Attachment/00803/f1598334153571.pdf",
+        "bytes": 102180,
+        "sha256": "1defe76b4f2fef50b42b437a46ed1777c473a05a0ec8231dcf94dec59577ad13",
+        "pages": 2
+      }
+    },
+    "au-78": {
+      "position": 20,
+      "issuer": "New South Wales Uniform Civil Procedure Rules",
+      "language": "en",
+      "index": "https://ucprforms.nsw.gov.au/",
+      "doc": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/doc/ucpr_form_78_v2.doc",
+        "bytes": 49152,
+        "sha256": "10c7c4f879abe71f53943a0d0fa67876ccf852b3a6551287fa6d60869c3e0f5e"
+      },
+      "pdf": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/pdf/ucpr_form_78_v2.pdf",
+        "bytes": 21173,
+        "sha256": "faa9693e9d000ad181f631d03bab98e90c769a2b288eaec599e76b2cde5879e8",
+        "pages": 2
+      }
+    },
+    "tw-guardian": {
+      "position": 22,
+      "issuer": "Anle District Household Registration Office, Keelung",
+      "language": "zh-Hant",
+      "index": "https://www.anle-house.klcg.gov.tw/tw/anlehouse/608.html",
+      "doc": {
+        "url": "https://www.anle-house.klcg.gov.tw/wSite/public/Attachment/00803/f1598334195088.doc",
+        "bytes": 36864,
+        "sha256": "39aa7b453640388d765b679cc8f60d196d618f6eba1d5d63d394069a6c670a88"
+      },
+      "pdf": {
+        "url": "https://www.anle-house.klcg.gov.tw/wSite/public/Attachment/00803/f1598334195423.pdf",
+        "bytes": 71681,
+        "sha256": "dadf97938746f3204f52809bce87fdb04f6ce1effd80b8a644874812cf4a0f97",
+        "pages": 1
+      }
+    },
+    "tw-ntbna-guide": {
+      "position": 25,
+      "issuer": "National Taxation Bureau of the Northern Area, Ministry of Finance, Taiwan",
+      "language": "zh-Hant",
+      "index": "https://www.ntbna.gov.tw/multiplehtml/381fafe7cb9f407c8b4f2008ef242e17",
+      "doc": {
+        "url": "https://www.ntbna.gov.tw/download/169805cd39300000a76875fadc8936ba_2",
+        "bytes": 12800,
+        "sha256": "f7a5a9ab9c3f65826655b0fe19e7867493e6916277ba4489ad6813d2ebe14f98"
+      },
+      "pdf": {
+        "url": "https://www.ntbna.gov.tw/download/1698062d1110000042d904ef8d143dc7_2",
+        "bytes": 58143,
+        "sha256": "e537d2b558d3314afe3441bcb891e42e4adfb1cc5a66ec7b62115b9826af27ac",
+        "pages": 1
+      }
+    },
+    "au-20": {
+      "position": 27,
+      "issuer": "New South Wales Uniform Civil Procedure Rules",
+      "language": "en",
+      "index": "https://ucprforms.nsw.gov.au/",
+      "doc": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/doc/ucpr_form_20_v31.doc",
+        "bytes": 77312,
+        "sha256": "1925f680c46098c2cba72e3111eef4483f0d97415f075dbf39cc6759aa50aea9"
+      },
+      "pdf": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/pdf/ucpr_form_20_v31.pdf",
+        "bytes": 84796,
+        "sha256": "c857a42be504305786e1be55e39c33eb9541ece674ee2e1e9adad01df444cce5",
+        "pages": 4
+      }
+    },
+    "au-67": {
+      "position": 29,
+      "issuer": "New South Wales Uniform Civil Procedure Rules",
+      "language": "en",
+      "index": "https://ucprforms.nsw.gov.au/",
+      "doc": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/doc/ucpr_form_67_v2.doc",
+        "bytes": 44544,
+        "sha256": "c44e73003fa7166113ea905f77fcd40fe7f551156e316c3a74f44239a947faf9"
+      },
+      "pdf": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/pdf/ucpr_form_67_v2.pdf",
+        "bytes": 18221,
+        "sha256": "6e45517c5289e87e05b3661206dffbcbae2c43b48e6a85e5ee7ae5203b19e18b",
+        "pages": 2
+      }
+    },
+    "au-1": {
+      "position": 31,
+      "issuer": "New South Wales Uniform Civil Procedure Rules",
+      "language": "en",
+      "index": "https://ucprforms.nsw.gov.au/",
+      "doc": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/doc/ucpr_form_1_v4.doc",
+        "bytes": 43008,
+        "sha256": "fd4bedef5cb85078a1616382b8b2e610a91687251f81c177ee24ed70895725e1"
+      },
+      "pdf": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/pdf/ucpr_form_1_v4.pdf",
+        "bytes": 17436,
+        "sha256": "8adf4af72b3b5d43fa62ddeb4a8893b34e933e6a33f263657a97dadd2720735d",
+        "pages": 2
+      }
+    },
+    "au-43": {
+      "position": 33,
+      "issuer": "New South Wales Uniform Civil Procedure Rules",
+      "language": "en",
+      "index": "https://ucprforms.nsw.gov.au/",
+      "doc": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/doc/ucpr_form_43_v3.doc",
+        "bytes": 48128,
+        "sha256": "c6f41d542ec4b5056851f835b18bc07035732e365f616eac080a3cc869a3e857"
+      },
+      "pdf": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/pdf/ucpr_form_43_v3.pdf",
+        "bytes": 20697,
+        "sha256": "43ea2579b83f179948a70a1079b92dc6375a8192e3934863f48d1c0f7ab0fe1b",
+        "pages": 3
+      }
+    },
+    "au-82": {
+      "position": 35,
+      "issuer": "New South Wales Uniform Civil Procedure Rules",
+      "language": "en",
+      "index": "https://ucprforms.nsw.gov.au/",
+      "doc": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/doc/ucpr_form_82_v31.doc",
+        "bytes": 64000,
+        "sha256": "2dc39e7a6693a5efc00b5179c5f9b2ddf83d981c17c5cac97f0ae2a7d50dbfd1"
+      },
+      "pdf": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/pdf/ucpr_form_82_v31.pdf",
+        "bytes": 76574,
+        "sha256": "2300931f8456cbfeff36e7b577e152f38556df84fb4747c1ed6844679b3e4a15",
+        "pages": 3
+      }
+    },
+    "au-138": {
+      "position": 37,
+      "issuer": "New South Wales Uniform Civil Procedure Rules",
+      "language": "en",
+      "index": "https://ucprforms.nsw.gov.au/",
+      "doc": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/doc/ucpr_form_138_v2.doc",
+        "bytes": 55296,
+        "sha256": "eae6dc37dc0fb814d763f86d0e5ff83585b9d7529752beabd549bf28f777ec14"
+      },
+      "pdf": {
+        "url": "https://ucprforms.nsw.gov.au/content/dam/dcj/ctsd/ucpr/documents/pdf/ucpr_form_138_v2.pdf",
+        "bytes": 28896,
+        "sha256": "19bd7ce2f37eb2fb9b1a1c98da9f8b6897992fb97e720c8a8c41282be20a4ef2",
+        "pages": 3
+      }
+    }
+  }
+}

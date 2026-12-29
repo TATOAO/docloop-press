@@ -1,0 +1,683 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docloop.invalid/schemas/common.schema.json",
+  "title": "DocLoop common definitions",
+  "$defs": {
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "PrefixedSha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "ImplId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "ExtKey": {
+      "type": "string",
+      "pattern": "^x-[a-z0-9-]+\\.[A-Za-z0-9_.-]+$"
+    },
+    "FileRef": {
+      "type": "object",
+      "required": [
+        "path"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "Story": {
+      "type": "string",
+      "pattern": "^word/[A-Za-z0-9_]+\\.xml(#-?[0-9]+)?$",
+      "description": "Part name, optionally with #w:id for footnotes, endnotes and comments."
+    },
+    "BlockPath": {
+      "type": "string",
+      "pattern": "^(/body)?(/(p|tbl|tr|tc|sdt|txbx)\\[[0-9]+\\])+$"
+    },
+    "ParaId": {
+      "type": "string",
+      "pattern": "^[0-9A-Fa-f]{8}$"
+    },
+    "Anchor": {
+      "type": "object",
+      "required": [
+        "story",
+        "offset"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "path"
+          ]
+        },
+        {
+          "required": [
+            "pid"
+          ]
+        }
+      ],
+      "properties": {
+        "story": {
+          "$ref": "#/$defs/Story"
+        },
+        "path": {
+          "$ref": "#/$defs/BlockPath"
+        },
+        "pid": {
+          "$ref": "#/$defs/ParaId"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "BlockTarget": {
+      "type": "object",
+      "required": [
+        "story"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "path"
+          ]
+        },
+        {
+          "required": [
+            "pid"
+          ]
+        }
+      ],
+      "properties": {
+        "story": {
+          "$ref": "#/$defs/Story"
+        },
+        "path": {
+          "$ref": "#/$defs/BlockPath"
+        },
+        "pid": {
+          "$ref": "#/$defs/ParaId"
+        }
+      },
+      "additionalProperties": false
+    },
+    "StoryTarget": {
+      "type": "object",
+      "required": [
+        "story"
+      ],
+      "properties": {
+        "story": {
+          "$ref": "#/$defs/Story"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SpanRange": {
+      "description": "Range within one paragraph, shorthand form.",
+      "type": "object",
+      "required": [
+        "story",
+        "start",
+        "end"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "path"
+          ]
+        },
+        {
+          "required": [
+            "pid"
+          ]
+        }
+      ],
+      "properties": {
+        "story": {
+          "$ref": "#/$defs/Story"
+        },
+        "path": {
+          "$ref": "#/$defs/BlockPath"
+        },
+        "pid": {
+          "$ref": "#/$defs/ParaId"
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "AnchorRange": {
+      "type": "object",
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/Anchor"
+        },
+        "end": {
+          "$ref": "#/$defs/Anchor"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Range": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/SpanRange"
+        },
+        {
+          "$ref": "#/$defs/AnchorRange"
+        }
+      ]
+    },
+    "FindSelector": {
+      "type": "object",
+      "required": [
+        "find"
+      ],
+      "properties": {
+        "find": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurrence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "match_case": {
+          "type": "boolean",
+          "default": true
+        },
+        "within": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/StoryTarget"
+            },
+            {
+              "$ref": "#/$defs/BlockTarget"
+            },
+            {
+              "$ref": "#/$defs/Range"
+            }
+          ]
+        },
+        "view": {
+          "enum": [
+            "final",
+            "original",
+            "canonical"
+          ],
+          "default": "final"
+        }
+      },
+      "additionalProperties": false
+    },
+    "BBox": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "[x0, y0, x1, y1] in pt, top-left origin."
+    },
+    "PageLocation": {
+      "type": "object",
+      "required": [
+        "page"
+      ],
+      "properties": {
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bbox": {
+          "$ref": "#/$defs/BBox"
+        },
+        "anchor": {
+          "$ref": "#/$defs/Anchor"
+        },
+        "range": {
+          "$ref": "#/$defs/Range"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "ErrorCode": {
+      "type": "string",
+      "anyOf": [
+        {
+          "enum": [
+            "invalid_request",
+            "invalid_input",
+            "unsupported_feature",
+            "unsupported_op",
+            "target_not_found",
+            "ambiguous_target",
+            "expectation_failed",
+            "timeout",
+            "environment",
+            "internal"
+          ]
+        },
+        {
+          "$ref": "#/$defs/ExtKey"
+        }
+      ]
+    },
+    "Error": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ErrorCode"
+        },
+        "message": {
+          "type": "string"
+        },
+        "op_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "details": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Warning": {
+      "type": "object",
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ErrorCode"
+        },
+        "feature": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "first_anchor": {
+          "$ref": "#/$defs/Anchor"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Provenance": {
+      "type": "object",
+      "required": [
+        "impl",
+        "version",
+        "interface"
+      ],
+      "properties": {
+        "impl": {
+          "$ref": "#/$defs/ImplId"
+        },
+        "version": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,64}$"
+        },
+        "interface": {
+          "type": "string",
+          "pattern": "^(renderer|editor|comparator)/[0-9]+$"
+        },
+        "host": {
+          "type": "object",
+          "properties": {
+            "platform": {
+              "type": "string"
+            },
+            "reference_build": {
+              "type": "string"
+            },
+            "export_settings": {
+              "type": "object"
+            }
+          }
+        },
+        "fontset": {
+          "$ref": "#/$defs/PrefixedSha256"
+        },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/PrefixedSha256"
+          }
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "Request": {
+      "type": "object",
+      "required": [
+        "schema",
+        "id",
+        "interface",
+        "method",
+        "params"
+      ],
+      "properties": {
+        "schema": {
+          "const": "docloop.request/1"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interface": {
+          "enum": [
+            "renderer",
+            "editor",
+            "comparator"
+          ]
+        },
+        "method": {
+          "enum": [
+            "render",
+            "inspect",
+            "apply",
+            "compare"
+          ]
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "params": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Response": {
+      "type": "object",
+      "required": [
+        "schema",
+        "id",
+        "status",
+        "provenance"
+      ],
+      "properties": {
+        "schema": {
+          "const": "docloop.response/1"
+        },
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "error"
+          ]
+        },
+        "result": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Warning"
+          }
+        },
+        "error": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/Error"
+            }
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "error"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "error"
+            ],
+            "properties": {
+              "error": {
+                "$ref": "#/$defs/Error"
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "Fontset": {
+      "type": "object",
+      "required": [
+        "schema",
+        "id",
+        "files"
+      ],
+      "properties": {
+        "schema": {
+          "const": "docloop.fontset/1"
+        },
+        "id": {
+          "$ref": "#/$defs/PrefixedSha256"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "file",
+              "sha256"
+            ],
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "sha256": {
+                "$ref": "#/$defs/Sha256"
+              },
+              "families": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "postscript": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Projection": {
+      "enum": [
+        "canonical",
+        "final",
+        "original"
+      ]
+    },
+    "RenderView": {
+      "type": "object",
+      "required": [
+        "revisions"
+      ],
+      "properties": {
+        "revisions": {
+          "enum": [
+            "final",
+            "original",
+            "markup"
+          ]
+        },
+        "markup_mode": {
+          "enum": [
+            "inline",
+            "balloons"
+          ]
+        },
+        "comments": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "if": {
+        "properties": {
+          "revisions": {
+            "const": "markup"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "markup_mode"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "markup_mode"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "RevisionType": {
+      "enum": [
+        "ins",
+        "del",
+        "move_from",
+        "move_to",
+        "format",
+        "para_format",
+        "para_mark_ins",
+        "para_mark_del"
+      ]
+    },
+    "Revision": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "start",
+        "end"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/RevisionType"
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "author": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Platform": {
+      "enum": [
+        "windows-arm64",
+        "windows-x64",
+        "linux-x64",
+        "linux-arm64",
+        "macos-arm64"
+      ]
+    }
+  }
+}

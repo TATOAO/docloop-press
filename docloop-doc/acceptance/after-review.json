@@ -1,0 +1,347 @@
+{
+  "registration_sha256": "e3a61ea68eaca635406e63063c5606c6e6dbd284d29f310239f62ec7875d86bd",
+  "selection_sha256": "a803a0999705ce4905704aa580c271fb566a7e52d06d4ce885c24016d16e0534",
+  "frozen_utc": "2026-12-27T11:29:14+00:00",
+  "cases": {
+    "us-epa-general": {
+      "position": 2,
+      "issuer": "United States Environmental Protection Agency",
+      "language": "en",
+      "index": "https://www.epa.gov/title-v-operating-permits/epa-issued-operating-permits",
+      "doc": {
+        "url": "https://www.epa.gov/system/files/documents/2024-03/general-information-and-summary_5900-79.doc",
+        "bytes": 94720,
+        "sha256": "21d4f040f14e1e0f223f291a4f32f057990534f7d7e1abf154482d10f0c33c86"
+      },
+      "pdf": {
+        "url": "https://www.epa.gov/system/files/documents/2025-12/general-information-and-summary_5900-79.pdf",
+        "bytes": 198117,
+        "sha256": "991cc83e3b94a309ad104a2a9af5a6a131117ce2819e92e4d799124ccc553b2e",
+        "pages": 6
+      }
+    },
+    "jp-otaru-license": {
+      "position": 3,
+      "issuer": "City of Otaru, Hokkaido",
+      "language": "ja",
+      "index": "https://www.city.otaru.lg.jp/docs/2020110400529/",
+      "doc": {
+        "url": "https://www.city.otaru.lg.jp/docs/2020110400529/file_contents/syokuhin_shinsei.doc",
+        "bytes": 83968,
+        "sha256": "b711accafa80e80577634351bbee7b7cce2f240d41a4420ffdf56e2f0e3ab9da"
+      },
+      "pdf": {
+        "url": "https://www.city.otaru.lg.jp/docs/2020110400529/file_contents/syokuhin_shinsei.pdf",
+        "bytes": 230480,
+        "sha256": "5ba367d496a18de30e82d8caa54d75e2077bb2d7276c392a416b94f345c926bb",
+        "pages": 2
+      }
+    },
+    "br-unicentro-masters": {
+      "position": 4,
+      "issuer": "Universidade Estadual do Centro-Oeste, Programa de Pós-Graduação em Educação",
+      "language": "pt",
+      "index": "https://www3.unicentro.br/ppge/formularios/",
+      "doc": {
+        "url": "https://www2.unicentro.br/ppge/files/2021/06/Requerimento-Matricula-modelo-1-mestrado.doc",
+        "bytes": 674304,
+        "sha256": "3bfcf8d6a7b75cf8add111cca6666a0d348b08d39a1ad9cea06464d81906b4eb"
+      },
+      "pdf": {
+        "url": "https://www2.unicentro.br/ppge/files/2021/06/Requerimento-Matricula-modelo-1-mestrado.pdf",
+        "bytes": 121232,
+        "sha256": "dbfa7f9d2f1e7b99ffdd6f34dcf0f902059b4f99a141e9e47796347dd92af314",
+        "pages": 1
+      }
+    },
+    "tw-hwai-registration": {
+      "position": 5,
+      "issuer": "中華醫事科技大學",
+      "language": "zh-Hant",
+      "index": "https://admi.hwai.edu.tw/p/16-1007-40293.php?Lang=zh-tw",
+      "doc": {
+        "url": "https://admi.hwai.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mek00TDNCMFlWODFOamN6WHpjeE9EWTNPVjh6TURjM09DNWtiMk09&fname=WSGGTSB00010A1KKEDLKFCMOQOMOWTGGWSJCCCGCVX050040A0A4GHUW00OOA0SSYW54HHZXDG04NKXTFC30TSJG34B0NOYSVXVXDCTSLKB030B0SSSWYWFCNPPO44OOHCA0UWIGTWMODC3550B0YSXSUT35PKQPNKECUSDGWSOKSTB0DGTSPLJHEDXWPK10&cg=245",
+        "bytes": 43520,
+        "sha256": "154c66158f6baf38150931ba254e46a62bbdb3650745bc401e4ee1fa3a84031d"
+      },
+      "pdf": {
+        "url": "https://admi.hwai.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mek00TDNCMFlWODFOamN5WHpneU9UY3pNVEpmTXpBM056Z3VjR1Jt&fname=WSGGTSB00010A1KKEDLKFCMOQOMOWTGGWSJCCCGCVX050040A0A4GHUW00OOA0SSYW54HHZXDG04NKXTFC30TSJG34B0NOYSVXVXDCTSLKB030B0SSSWYWFCNPPO44OOHCA0UWIGTWMODC3550B0YSXSUT35PKQPROECUSQOWSTSRKB0DGTSPLJHEDXWPK10&cg=245",
+        "bytes": 71834,
+        "sha256": "c7bed8986eea0bce6e1d43ad27f13c118c3cfcc66027b7aa3e885a4900591759",
+        "pages": 1
+      }
+    },
+    "au-local-general": {
+      "position": 6,
+      "issuer": "Local Court of New South Wales",
+      "language": "en",
+      "index": "https://localcourt.nsw.gov.au/locations--lists-and-forms/forms-and-fees/forms.html",
+      "doc": {
+        "url": "https://localcourt.nsw.gov.au/content/dam/dcj/ctsd/localcourt/documents/forms/General%20Application%20to%20the%20Local%20Court.doc",
+        "bytes": 56320,
+        "sha256": "81a79adc63be614e415ee72c0e57530a3be55236384039f6a0ca11216fb5f093"
+      },
+      "pdf": {
+        "url": "https://localcourt.nsw.gov.au/content/dam/dcj/ctsd/localcourt/documents/forms/General%20Application%20to%20the%20Local%20Court.pdf",
+        "bytes": 33370,
+        "sha256": "3984312ef0bc91014ba77b85dd78de2f0222773e27cb890c45809eae91edcd42",
+        "pages": 2
+      }
+    },
+    "fr-aisne-sole": {
+      "position": 7,
+      "issuer": "Préfecture de l'Aisne",
+      "language": "fr",
+      "index": "https://www.aisne.gouv.fr/demarches/domiciliation-dentreprises/domiciliation-dentreprises",
+      "doc": {
+        "url": "https://www.aisne.gouv.fr/sites/default/files/contenu/telechargement/34941/224358/file/formulaire%20de%20d%C3%A9claration%20entrepreneur%20individuel.doc",
+        "bytes": 28160,
+        "sha256": "2f2c678d42571b1e8ba22b5c2a7a59b7436e9beb1f5b76407bf37549a3e85e47"
+      },
+      "pdf": {
+        "url": "https://www.aisne.gouv.fr/sites/default/files/contenu/telechargement/34938/224346/file/formulaire%20de%20d%C3%A9claration%20entrepreneur%20individuel.pdf",
+        "bytes": 37981,
+        "sha256": "eb4bef490579c6bf62efaa4b24b87cd6531a87466368a2cd9ac9b047969f7947",
+        "pages": 1
+      }
+    },
+    "jp-fukui-venue": {
+      "position": 8,
+      "issuer": "City of Fukui, Cultural Promotion Division",
+      "language": "ja",
+      "index": "https://www.city.fukui.lg.jp/sinsei/bunka/p004153.html",
+      "doc": {
+        "url": "https://www.city.fukui.lg.jp/sinsei/bunka/p004153_d/fil/siyou.doc",
+        "bytes": 32768,
+        "sha256": "41ae1b5d66aa989ee05dee7de84bf5b5ccbc0b460f6e5516cf5b832e3b122092"
+      },
+      "pdf": {
+        "url": "https://www.city.fukui.lg.jp/sinsei/bunka/p004153_d/fil/siyoupdf.pdf",
+        "bytes": 64597,
+        "sha256": "569b392fd75061fbb093ce2f29cac98ba21d4321dc6777552002cb128fa8755c",
+        "pages": 1
+      }
+    },
+    "hk-hkbu-teaching": {
+      "position": 9,
+      "issuer": "Hong Kong Baptist University, School of Continuing Education",
+      "language": "zh-Hant",
+      "index": "https://www.sce.hkbu.edu.hk/tc/application-forms/",
+      "doc": {
+        "url": "https://www.sce.hkbu.edu.hk/wp-content/uploads/page/371/2018/02/SCE-HRP-101.doc",
+        "bytes": 153600,
+        "sha256": "71c59011d7ed3435a9e268b2c864a2a83e11a1a5cf87717efb1ea9e61a7d8939"
+      },
+      "pdf": {
+        "url": "https://www.sce.hkbu.edu.hk/wp-content/uploads/page/371/2018/02/SCE-HRP-101.pdf",
+        "bytes": 500483,
+        "sha256": "2d08c156b4ebb96415df81e86c66755035c73dace79b2bf346857ca7a6f3abeb",
+        "pages": 5
+      }
+    },
+    "pl-apol-grant": {
+      "position": 10,
+      "issuer": "Akademia Policji w Szczytnie",
+      "language": "pl",
+      "index": "https://ikb.akademiapolicji.edu.pl/index.php/formularze",
+      "doc": {
+        "url": "https://ikb.akademiapolicji.edu.pl/images/zalaczniki/wniosek_88_2025.doc",
+        "bytes": 62464,
+        "sha256": "11fffaeb4f4556edc0908a98bcece401320e4b38341de3be65656aa7b79aa31c"
+      },
+      "pdf": {
+        "url": "https://ikb.akademiapolicji.edu.pl/images/zalaczniki/wniosek_88_2025.pdf",
+        "bytes": 158021,
+        "sha256": "aaf59cad726a9cf624717a64a83108eb5196dd0db552d2f2baee6759984d5f84",
+        "pages": 3
+      }
+    },
+    "jp-akita-safety": {
+      "position": 13,
+      "issuer": "Akita Prefectural Government",
+      "language": "ja",
+      "index": "https://www.pref.akita.lg.jp/pages/archive/2669",
+      "doc": {
+        "url": "https://www.pref.akita.lg.jp/uploads/public/archive_0000002669_00/%E9%81%93%E8%B7%AF%E5%8D%A0%E7%94%A8/%E6%A7%98%E5%BC%8F%EF%BC%91_%E5%8D%A0%E7%94%A8%E8%A8%B1%E5%8F%AF%E7%89%A9%E4%BB%B6%E5%AE%89%E5%85%A8%E7%A2%BA%E8%AA%8D%E5%A0%B1%E5%91%8A%E6%9B%B8%EF%BC%88%E7%AC%AC4%E6%9D%A1%E7%AC%AC3%E9%A0%85%EF%BC%89.doc",
+        "bytes": 43008,
+        "sha256": "a2e561bda4141913cc561fbbe347b63c2b3a6273d469a9054ba0b19e6e19e8e5"
+      },
+      "pdf": {
+        "url": "https://www.pref.akita.lg.jp/uploads/public/archive_0000002669_00/%E9%81%93%E8%B7%AF%E5%8D%A0%E7%94%A8/%E6%A7%98%E5%BC%8F%EF%BC%91_%E5%8D%A0%E7%94%A8%E8%A8%B1%E5%8F%AF%E7%89%A9%E4%BB%B6%E5%AE%89%E5%85%A8%E7%A2%BA%E8%AA%8D%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf",
+        "bytes": 147629,
+        "sha256": "9b06bee55764c7fab2c9549f2de36f3630087177d6931cac2d9be26cbe5e563e",
+        "pages": 1
+      }
+    },
+    "tw-yuntech-stipend": {
+      "position": 14,
+      "issuer": "國立雲林科技大學學生事務處",
+      "language": "zh-Hant",
+      "index": "https://asx.yuntech.edu.tw/index.php/2020-02-26-09-23-46",
+      "doc": {
+        "url": "https://asx.yuntech.edu.tw/index.php/2020-02-26-09-23-46/item/download/3628_0950a8b3fc15cd7171a7461e3f35ae71",
+        "bytes": 40960,
+        "sha256": "e71eaa99ca794f8e8a27d9f647e7519b5d80339392814187ba3355c7ea97b570"
+      },
+      "pdf": {
+        "url": "https://asx.yuntech.edu.tw/index.php/2020-02-26-09-23-46/item/download/3629_16f5c604cc8fb794164722d513adf12f",
+        "bytes": 164896,
+        "sha256": "fe554d1c704fa756581b3310142ce3f81bb56afe98626ede322bd283d032258e",
+        "pages": 2
+      }
+    },
+    "au-children-application": {
+      "position": 15,
+      "issuer": "Children's Court of New South Wales",
+      "language": "en",
+      "index": "https://csi.nsw.gov.au/content/dcj/ctsd/childrenscourt/childrens-court/forms-and-fees/forms-for-care-and-protection-cases.html",
+      "doc": {
+        "url": "https://csi.nsw.gov.au/content/dam/dcj/ctsd/childrenscourt/documents/forms/Form_2.doc",
+        "bytes": 103424,
+        "sha256": "3da1ea11f6b6a9ce2d36d03fef19452251aab164c7fd96d9f94d9264c8ad4fdd"
+      },
+      "pdf": {
+        "url": "https://csi.nsw.gov.au/content/dam/dcj/ctsd/childrenscourt/documents/forms/Form_2.pdf",
+        "bytes": 113334,
+        "sha256": "c358181b78f0729b8e1f9e777da9a215ed8bb9d7773afd43eeb4e531e43114af",
+        "pages": 3
+      }
+    },
+    "br-ufg-course": {
+      "position": 16,
+      "issuer": "Universidade Federal de Goiás, Programa de Pós-Graduação em Zootecnia",
+      "language": "pt",
+      "index": "https://ppgz.evz.ufg.br/p/13406-formularios-de-expedientes-administrativos?atr=fr&locale=fr",
+      "doc": {
+        "url": "https://files.cercomp.ufg.br/weby/up/442/o/PPGZ2021_08_Inclus%C3%A3o_e_ou_cancelamento_de_disciplina.doc",
+        "bytes": 48640,
+        "sha256": "c1a0a94190d4de52e8e5bb2fe6c092f46292d9d1b2ed934c1e985da51d087007"
+      },
+      "pdf": {
+        "url": "https://files.cercomp.ufg.br/weby/up/442/o/PPGZ2021_08_Inclus%C3%A3o_e_ou_cancelamento_de_disciplina.pdf",
+        "bytes": 419608,
+        "sha256": "0b853cd46c3582f475cbb4efb66f2e0ea24c2accb04bad26f07f503aa90277e9",
+        "pages": 1
+      }
+    },
+    "hk-llcst-membership": {
+      "position": 17,
+      "issuer": "靈糧堂秀德小學",
+      "language": "zh-Hant",
+      "index": "https://www.llcst.edu.hk/primary/tc/membership-application",
+      "doc": {
+        "url": "https://www.llcst.edu.hk/primary/sites/default/files/files/xiao_you_hui_yong_jiu_hui_yuan_shen_qing_biao_ge_.doc",
+        "bytes": 60928,
+        "sha256": "0eb1247ea2b5fbaae157d2793dfed671866a5a05d4296bf3e710da42223c8615"
+      },
+      "pdf": {
+        "url": "https://www.llcst.edu.hk/primary/sites/default/files/files/xiao_you_hui_yong_jiu_hui_yuan_shen_qing_biao_ge_.pdf",
+        "bytes": 184276,
+        "sha256": "d4e8aafbb6605a9dfc5f76dda0869d21e945bc451e0e5ec9897c8fa597683bb9",
+        "pages": 1
+      }
+    },
+    "jp-fuka-lesson": {
+      "position": 18,
+      "issuer": "City of Fukagawa, Hokkaido",
+      "language": "ja",
+      "index": "https://www.city.fukagawa.lg.jp/cms/section/gakuspo/documents.html",
+      "doc": {
+        "url": "https://www.city.fukagawa.lg.jp/cms/section/gakuspo/ik75k40000005x8u-att/uo2pli000001dx8m.doc",
+        "bytes": 37376,
+        "sha256": "d18d7dbe19d46b90ff0f7991fee4c5325a0ab4fd636a1d8fa04057dcb4809045"
+      },
+      "pdf": {
+        "url": "https://www.city.fukagawa.lg.jp/cms/section/gakuspo/ik75k40000005x8u-att/ik75k40000005xgq.pdf",
+        "bytes": 65719,
+        "sha256": "877d29963e587288196caf06734e55bdea519498b7c143d0d9c0f6fd717af53c",
+        "pages": 1
+      }
+    },
+    "fr-gard-approval": {
+      "position": 19,
+      "issuer": "Préfecture du Gard",
+      "language": "fr",
+      "index": "https://www.gard.gouv.fr/actions-de-letat/agriculture/reglementation-agricole-departementale/groupement-agricole-dexploitation-en-commun-gaec/agrement-dun-gaec-0",
+      "doc": {
+        "url": "https://www.gard.gouv.fr/sites/default/files/contenu/telechargement/56579/424301/file/FOR_20230911_Agrement_GAEC.doc",
+        "bytes": 91648,
+        "sha256": "3587a7ae7d4bbdaab0190c125a181aaf895791b4e6543cadbf7c0a7e783dc642"
+      },
+      "pdf": {
+        "url": "https://www.gard.gouv.fr/sites/default/files/contenu/telechargement/56578/424296/file/FOR_20230911_Agrement_GAEC.pdf",
+        "bytes": 54393,
+        "sha256": "3cff9db1571601a43f1e7693a8591ac50289dbcbfffcd48241b83591a7af0192",
+        "pages": 3
+      }
+    },
+    "tw-stust-allowance": {
+      "position": 20,
+      "issuer": "南臺科技大學人事室",
+      "language": "zh-Hant",
+      "index": "https://pers.stust.edu.tw/tc/node/benefitsandinsurance",
+      "doc": {
+        "url": "https://pers.stust.edu.tw/Sysid/pers/files/%E8%A1%A8%E5%96%AE%E4%B8%8B%E8%BC%89/%E5%8B%9E%E5%81%A5%E4%BF%9D%E7%9B%B8%E9%97%9C%E7%94%B3%E8%AB%8B%E5%8F%8A%E7%B5%A6%E4%BB%98%E7%94%B3%E8%AB%8B%E8%A1%A8/04.%20%E5%8B%9E%E4%BF%9D_%E8%82%B2%E5%AC%B0%E7%95%99%E8%81%B7%E5%81%9C%E8%96%AA%E6%B4%A5%E8%B2%BC%E5%8F%8A%E7%BA%8C%E4%BF%9D%E7%94%B3%E8%AB%8B%E6%9B%B811103.doc",
+        "bytes": 108544,
+        "sha256": "82f9efc70afd766c1c4f4a72cfda6d2e9077fc35de4052492bed73d44c084a05"
+      },
+      "pdf": {
+        "url": "https://pers.stust.edu.tw/Sysid/pers/files/%E8%A1%A8%E5%96%AE%E4%B8%8B%E8%BC%89/%E5%8B%9E%E5%81%A5%E4%BF%9D%E7%9B%B8%E9%97%9C%E7%94%B3%E8%AB%8B%E5%8F%8A%E7%B5%A6%E4%BB%98%E7%94%B3%E8%AB%8B%E8%A1%A8/04.%20%E5%8B%9E%E4%BF%9D_%E8%82%B2%E5%AC%B0%E7%95%99%E8%81%B7%E5%81%9C%E8%96%AA%E6%B4%A5%E8%B2%BC%E5%8F%8A%E7%BA%8C%E4%BF%9D%E7%94%B3%E8%AB%8B%E6%9B%B811103.pdf",
+        "bytes": 476334,
+        "sha256": "b408caf9739c77b0fe5900f7078cc76a2055679919d845f9be109ca2c4b7bd44",
+        "pages": 2
+      }
+    },
+    "au-ncat-declaration": {
+      "position": 21,
+      "issuer": "NSW Civil and Administrative Tribunal",
+      "language": "en",
+      "index": "https://csi.nsw.gov.au/content/dcj/ctsd/ncat/ncat/forms-and-fees/forms/consumer-and-commercial-division-forms.html",
+      "doc": {
+        "url": "https://csi.nsw.gov.au/content/dam/dcj/ctsd/ncat/documents/forms/nsw_statutory_declaration_eighth%20schedule.doc",
+        "bytes": 36352,
+        "sha256": "7f54e1af87e76a2959197ef50fe9fac4d30be4b1e3866a35891770167ca5a5ad"
+      },
+      "pdf": {
+        "url": "https://csi.nsw.gov.au/content/dam/dcj/ctsd/ncat/documents/forms/nsw_statutory_declaration_eighth_schedule.pdf",
+        "bytes": 7804,
+        "sha256": "3c9c5d53829e480f55a9d89d892442085646279979059dea5f88711131f07375",
+        "pages": 1
+      }
+    },
+    "jp-daisen-venue": {
+      "position": 26,
+      "issuer": "City of Daisen, Akita",
+      "language": "ja",
+      "index": "https://www.city.daisen.lg.jp/archive/contents-11060",
+      "doc": {
+        "url": "https://www.city.daisen.lg.jp/uploads/public/archive_0000000264_00/daisensikankoujouhousentasiyoukyokasinseisyo.doc",
+        "bytes": 34816,
+        "sha256": "531aa12019e3f6abc9334baebf54d6a5178e044d77c99704e3b66020c5d5e1be"
+      },
+      "pdf": {
+        "url": "https://www.city.daisen.lg.jp/uploads/public/archive_0000000264_00/daisensikankoujouhousentasiyoukyokasinseisyo.pdf",
+        "bytes": 84091,
+        "sha256": "efea9d7ecc119c26274502534ecefa3700c6b23dd83ff9f5b48ea9b86db3000b",
+        "pages": 1
+      }
+    },
+    "jp-kani-river": {
+      "position": 27,
+      "issuer": "City of Kani, Gifu",
+      "language": "ja",
+      "index": "https://www.city.kani.lg.jp/3004.htm",
+      "doc": {
+        "url": "https://www.city.kani.lg.jp/secure/4452/kasennjihishinsei_.doc",
+        "bytes": 48640,
+        "sha256": "240c43653104ef3ba99eff868d631daf00bebebd9ec1f713a8a66c98b070bf67"
+      },
+      "pdf": {
+        "url": "https://www.city.kani.lg.jp/secure/4452/kasennjihishinsei_.pdf",
+        "bytes": 108304,
+        "sha256": "fee1464c21c51afaed3c7be0fb3e4b78a896842fa9af4381daa52ac36b04c3c6",
+        "pages": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; style-src 'sha256-{{style_hash}}'; script-src 'sha256-{{script_hash}}'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document comparison · DocLoop</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #172e2b; --sub: #566664; --line: #d6ddda; --active: #006854; --mint: #ddf2eb;
+  font: 15px/1.45 Lato, "Segoe UI", "Avenir Next", "Noto Sans CJK SC", sans-serif;
+  color: var(--ink);
+}
+* { box-sizing: border-box }
+body { margin: 0; height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto 1fr }
+button, select { font: inherit; color: inherit; background: transparent; cursor: pointer; border: 0; border-radius: 5px }
+button { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; min-width: 32px; padding: 0 7px; gap: 7px }
+button:disabled { cursor: default; opacity: .4 }
+button:enabled:hover, select:hover { background: #e8eeeb }
+:focus-visible { outline: 3px solid #007cbb; outline-offset: -3px }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+h1, h2, h3, p { margin: 0 }
+[hidden] { display: none !important }
+header, .brand, .metrics, .toolbar, .group, .label, .tabs, h2 { display: flex; align-items: center }
+header { justify-content: space-between; color: white; background: #112f2c; padding: 13px 23px; gap: 10px }
+.brand { gap: 10px; font: 700 24px/1.25 Charter, "Bitstream Charter", Georgia, serif; letter-spacing: -.7px }
+.brand svg { width: 29px; height: 29px; color: #88dfc1 }
+h1 { font-size: 15px; font-weight: 400; color: #e0eae6; margin-left: 18px; padding-left: 18px; border-left: 1px solid #4c6863 }
+.metrics { margin-left: auto; gap: 24px; font-size: 13px; color: #e0eae6 }
+.metrics strong { font-variant-numeric: tabular-nums; font-size: 16px; margin-left: 4px; color: #fff }
+main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(310px, 25vw, 408px); min-height: 0 }
+.viewer, .pane, aside { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; min-width: 0 }
+.toolbar, .tabs { height: 51px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 14px }
+.toolbar { justify-content: space-between; padding: 0 16px; gap: 6px }
+.group { gap: 4px }
+select { padding: 5px; font-variant-numeric: tabular-nums }
+#fit { min-width: 78px }
+#marks { padding: 0 12px; border: 1px solid var(--line) }
+#marks[aria-pressed=true] { background: var(--mint); border-color: #a2d1c1; color: #065947 }
+#marks[aria-pressed=true]:hover { background: #caeade }
+.pair { display: grid; grid-template-columns: 1fr 1fr; min-height: 0; background: #e9edeb }
+.pane + .pane { border-left: 1px solid #c5d0cc }
+.label { height: 44px; padding: 0 18px; min-width: 0; gap: 10px; border-bottom: 1px solid var(--line); background: #f7f9f8; font-size: 14px }
+.label bdi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700 }
+.label small { margin-left: auto; color: var(--sub); white-space: nowrap; font-size: 12px }
+.a { --ref: #a53e24; --wash: #ffede5; --border: #da4922; --tint: #ff693124 }
+.b { --ref: #006451; --wash: #dcf4eb; --border: #008367; --tint: #05c98a26 }
+.badge { display: inline-grid; place-items: center; width: 22px; height: 22px; flex: none; font-size: 12px; font-weight: 800; background: var(--ref); color: white; border-radius: 4px }
+.viewport {
+  --gutter: 20px;
+  min-width: 0; min-height: 0; position: relative; display: grid; place-content: safe center;
+  padding: var(--gutter); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+}
+.sheet { position: relative; overflow: hidden; background: white; box-shadow: 0 1px 3px #14252225, 0 6px 20px #2237300c }
+.sheet img { width: 100%; height: 100%; display: block }
+.placeholder { display: grid; place-content: center; padding: 1em; color: var(--sub); text-align: center; background: #f5f7f6; border: 1px dashed #aebfba; box-shadow: none }
+.box { position: absolute; outline: 1px solid var(--border); background: var(--tint); cursor: pointer }
+.box:hover, .box.focus { outline-width: 2px; outline-offset: 1px; box-shadow: 0 0 0 4px #ffffff80 }
+.no-marks .box, .no-marks .detail-mark { display: none }
+aside { border-left: 1px solid var(--line); grid-template-rows: auto auto minmax(0, 1fr) }
+#detail { display: block; padding: 14px 16px 16px; border-radius: 0; border-bottom: 1px solid var(--line) }
+.detail-caption, .detail-pair { display: flex; max-width: 374px; margin: auto; align-items: center; justify-content: space-between; gap: 12px }
+.detail-caption { font-size: 14px; margin-bottom: 9px }
+.detail-caption small { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--sub) }
+.detail-side { display: flex; min-width: 0; flex: 1; align-items: center; gap: 7px }
+.detail-clip { display: block; position: relative; overflow: hidden; width: 100%; border: 1px solid var(--line); border-radius: 4px; background: white }
+.detail-clip img { display: block; width: 100%; height: auto }
+.detail-mark { position: absolute; outline: 1px solid var(--border); background: var(--tint) }
+.tabs { grid-row: 2 }
+.tabs button { flex: 1; height: 100%; font-weight: 700; position: relative; border-radius: 0; color: var(--sub) }
+.tabs button[aria-pressed=true] { color: var(--active); box-shadow: inset 0 -3px var(--active) }
+.count { padding: 0 6px; border-radius: 4px; font-size: 12px; background: #edf0ef; font-variant-numeric: tabular-nums }
+[aria-pressed=true] .count { background: var(--mint) }
+#changes { grid-row: 3; overflow: auto; min-height: 0; scrollbar-width: thin; overflow-wrap: anywhere; padding-bottom: 20px }
+.changes-note { padding: 13px 19px; background: #f7f9f8; font-size: 13px; color: var(--sub); border-bottom: 1px solid var(--line) }
+.cautions { background: #fff9e9; padding: 9px 19px; font-size: 13px; border-bottom: 1px solid var(--line); color: #825715 }
+.cautions summary { color: inherit; font-weight: 700 }
+.cautions p { white-space: pre-line; unicode-bidi: plaintext }
+.cautions p + p, .cautions summary + p { margin-top: 6px }
+details.cautions { margin-top: 0 }
+.zero { padding: 25px 20px; font-size: 14px; color: var(--sub) }
+h2 { font-size: 15px; gap: 8px; font-weight: 700 }
+.index { color: var(--sub); font-size: 12px; font-variant-numeric: tabular-nums; font-weight: 400 }
+article { padding: 19px; border-bottom: 1px solid var(--line) }
+.snippet { font-size: 14px; margin-top: 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px; align-items: start }
+.snippet p { color: #495956; white-space: pre-wrap; unicode-bidi: plaintext; max-height: 13em; overflow: auto }
+mark { color: var(--ref); background: var(--wash); font-weight: 700; border-radius: 2px; padding: 1px 3px }
+code { display: block; font: 12px/1.55 Consolas, "Liberation Mono", monospace; color: var(--sub); margin-top: 5px; overflow-wrap: anywhere; white-space: pre-wrap }
+details { font-size: 13px; margin-top: 12px }
+summary { cursor: pointer; color: var(--active) }
+.visual-entry { justify-content: space-between; gap: 10px; width: 100%; text-align: left; padding: 12px 19px; border-radius: 0; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 14px }
+.visual-entry small { font-weight: 400; font-size: 13px; display: block; color: var(--sub); margin-top: 3px }
+.visual-entry[aria-current=true] { background: #ebf7f2; box-shadow: inset 3px 0 var(--active); color: var(--active) }
+.more { width: 100%; border-radius: 0; height: 44px; font-weight: 700; color: var(--active) }
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark; background: #142422;
+    --ink: #e4f0ed; --sub: #adc4bf; --line: #36504b; --active: #8ce5c6; --mint: #1c493e;
+  }
+  button:enabled:hover, select:hover, .count { background: #283d39 }
+  :focus-visible { outline-color: #72c9ff }
+  #marks[aria-pressed=true] { color: var(--active); border-color: #417466 }
+  #marks[aria-pressed=true]:hover { background: #285f51 }
+  .pair { background: #091513 }
+  .pane + .pane { border-color: var(--line) }
+  .label, .changes-note, .placeholder { background: #1c302d }
+  .cautions { background: #382e1d; color: #ffdc91 }
+  .placeholder { border-color: #54726d }
+  .a { --ref: #ffb69b; --wash: #532d23 }
+  .b { --ref: #88e6c0; --wash: #174d3e }
+  .badge { color: #132521 }
+  .snippet p { color: var(--ink) }
+  .visual-entry[aria-current=true] { background: #1c4037 }
+}
+@media (max-width: 840px), (max-width: 990px) and (orientation: portrait) {
+  main { grid-template-columns: 1fr; grid-template-rows: minmax(360px, 62%) minmax(225px, 1fr) }
+  aside { border-left: 0; border-top: 1px solid var(--line) }
+  h1 { display: none }
+  .viewport { --gutter: 12px }
+}
+@media (max-width: 630px) {
+  main { grid-template-rows: minmax(300px, min(62%, 72vw + 105px)) minmax(185px, 1fr) }
+  header { padding: 8px 12px }
+  .brand { font-size: 20px; gap: 7px }
+  .brand svg { width: 24px; height: 24px }
+  .metrics { display: block; font-size: 12px; text-align: right }
+  .metrics strong { font-size: inherit }
+  .toolbar { padding: 0 6px }
+  .toolbar, .tabs { height: 44px }
+  .group { gap: 1px }
+  .wide, .label small { display: none }
+  #fit { min-width: 52px; padding: 0 2px; white-space: nowrap; font-size: 13px }
+  #marks { padding: 0 8px }
+  .viewport { --gutter: 6px }
+  .label { height: 36px; padding: 0 8px; gap: 6px; font-size: 13px }
+  .badge { width: 19px; height: 19px }
+  #detail { padding: 9px 12px 11px }
+  .detail-caption { margin-bottom: 6px; font-size: 13px }
+  .detail-side { gap: 5px }
+  article { padding: 12px 14px }
+  .snippet, details { margin-top: 7px }
+}
+@media (max-width: 840px) and (max-height: 760px) {
+  main { grid-template-rows: minmax(280px, 50vh) minmax(310px, 1fr) }
+}
+details.operations { margin-top: 0; padding: 9px 19px; border-bottom: 1px solid var(--line) }
+details.operations p { color: var(--sub); margin: 6px 0 }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 4H4v19h7M19 28h9V9h-7M15 1l3 3-3 3M17 25l-3 3 3 3"/><path d="M10 9h12v14H10zM13 14h6M13 18h4" stroke="#fff"/></svg>
+    DocLoop
+  </div>
+  <h1>Document comparison</h1>
+  <div class="metrics">
+    <div>Pages changed <strong id="changed"></strong></div>
+    <div id="ratio" title="Share of pixels whose grayscale difference exceeds the comparison threshold">Pixel difference <strong></strong></div>
+  </div>
+</header>
+<main>
+  <section class="viewer" aria-label="Rendered pages">
+    <nav class="toolbar" aria-label="Page controls">
+      <div class="group">
+        <button id="prev" aria-label="Previous page" title="Previous page (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <label><span class="wide">Page</span> <select id="page" aria-label="Page"></select></label>
+        <button id="next" aria-label="Next page" title="Next page (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+      <div class="group">
+        <button id="out" aria-label="Zoom out" title="Zoom out (−)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button id="fit" aria-label="Fit page" title="Fit page (0)">Fit page</button>
+        <button id="in" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+      </div>
+      <button id="marks" aria-pressed="true" aria-label="Highlight differences" title="Toggle highlights (H)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M7 10h10M7 14h7"/></svg>
+        <span class="wide">Highlights</span>
+      </button>
+    </nav>
+    <div class="pair">
+      <section class="pane a">
+        <div class="label"><span class="badge">A</span><bdi></bdi><small></small></div>
+        <div class="viewport" tabindex="0" aria-label="Document A"></div>
+      </section>
+      <section class="pane b">
+        <div class="label"><span class="badge">B</span><bdi></bdi><small></small></div>
+        <div class="viewport" tabindex="0" aria-label="Document B"></div>
+      </section>
+    </div>
+  </section>
+  <aside aria-label="Differences">
+    <button id="detail" aria-controls="changes" hidden></button>
+    <nav class="tabs" aria-label="Difference type">
+      <button id="content" aria-controls="changes">Content <span class="count"></span></button>
+      <button id="visual" aria-controls="changes">Visual <span class="count"></span></button>
+    </nav>
+    <div id="changes" tabindex="0"></div>
+  </aside>
+</main>
+<noscript>Enable JavaScript to view the embedded comparison.</noscript>
+<script id="report" type="application/json">{{report}}</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+
+const {sides, visual, content, details, notices = [], operations} = JSON.parse(byId("report").textContent);
+byId("report").remove();
+const panes = [...document.querySelectorAll(".pane")];
+const ports = panes.map(pane => pane.querySelector(".viewport"));
+const changes = byId("changes"), pageSelect = byId("page");
+const [a, b] = sides.map(side => side.pages.length);
+const total = Math.max(a, b);
+const pageOf = diff => (diff.left || diff.right).page;
+const perPage = Array.from({length: total}, () => []);
+visual.diffs.forEach((diff, i) => perPage[pageOf(diff)].push(i));
+const differing = perPage.map((items, i) => items.length > 0 || i >= Math.min(a, b));
+const number = n => n.toLocaleString("en-US");
+const percent = n => n > 0 && n < .000001 ? "<0.0001%" : +(100 * n).toFixed(4) + "%";
+const pageCount = n => n + (n === 1 ? " page" : " pages");
+let page = Math.max(0, differing.indexOf(true)), zoom = 1, focusIndex = -1, mode;
+let width, height, scale;
+
+byId("changed").textContent = differing.filter(Boolean).length + " of " + total;
+byId("marks").disabled = !visual.diffs.some(diff => diff.kind === "visual.region");
+const ratio = visual.metrics.pixel_diff_ratio;
+if (ratio) byId("ratio").firstElementChild.textContent = percent(ratio.value);
+else byId("ratio").hidden = true;
+for (let i = 0; i < total; i++) pageSelect.add(new Option((i + 1) + " of " + total, i));
+panes.forEach((pane, i) => {
+  const label = pane.querySelector("bdi");
+  label.title = label.textContent = sides[i].label;
+  pane.querySelector("small").textContent = pageCount(sides[i].pages.length);
+  ports[i].onscroll = () => {
+    const other = ports[1 - i];
+    other.scrollTo(ports[i].scrollLeft, ports[i].scrollTop);
+  };
+});
+
+function highlights(on) {
+  byId("marks").setAttribute("aria-pressed", on);
+  document.querySelector(".pair").classList.toggle("no-marks", !on);
+  byId("detail").classList.toggle("no-marks", !on);
+}
+
+// The crops come only from the measured PDF regions, independent of DocText.
+function drawDetail() {
+  const button = byId("detail");
+  const i = focusIndex < 0 ? perPage[page].find(id => details[id]) : focusIndex;
+  const detail = details[i];
+  button.hidden = !detail;
+  if (!detail) return;
+  const diff = visual.diffs[i], pixels = diff.evidence?.changed_pixels;
+  const caption = el("span", null, "detail-caption"), pair = el("span", null, "detail-pair");
+  let label = "Page " + (page + 1);
+  if (pixels != null) label += " · " + number(pixels) + (pixels === 1 ? " changed pixel" : " changed pixels");
+  caption.append(el("strong", "Visual detail #" + (i + 1)), el("small", label));
+  button.title = "Show visual difference " + (i + 1) + " on page " + (page + 1);
+  button.onclick = () => selectVisual(i);
+  const [x, y, w, h] = detail.frame;
+  const [x0, y0, x1, y1] = diff.left.bbox;
+  detail.png.forEach((png, side) => {
+    const cell = el("span", null, "detail-side " + (side ? "b" : "a"));
+    const clip = el("span", null, "detail-clip"), img = el("img");
+    img.alt = sides[side].label + ", visual difference " + (i + 1);
+    img.style.aspectRatio = w + " / " + h;
+    img.src = "data:image/png;base64," + png;
+    clip.style.maxWidth = 68 * w / h + "px";
+    const mark = el("span", null, "detail-mark");
+    Object.assign(mark.style, {
+      left: 100 * (x0 - x) / w + "%", top: 100 * (y0 - y) / h + "%",
+      width: 100 * (x1 - x0) / w + "%", height: 100 * (y1 - y0) / h + "%"
+    });
+    clip.append(img, mark);
+    cell.append(el("span", side ? "B" : "A", "badge"), clip);
+    pair.append(cell);
+  });
+  button.replaceChildren(caption, pair);
+}
+
+function drawPage(index) {
+  page = index;
+  pageSelect.value = page;
+  byId("prev").disabled = page === 0;
+  byId("next").disabled = page === total - 1;
+  drawDetail();
+  const pair = sides.map(side => side.pages[page]);
+  width = Math.max(...pair.map(p => p?.w || 0));
+  height = Math.max(...pair.map(p => p?.h || 0));
+  pair.forEach((p, i) => {
+    const canvas = el("div"), sheet = el("div", null, "sheet");
+    ports[i].replaceChildren(canvas);
+    canvas.append(sheet);
+    sheet.style.width = (p ? 100 * p.w / width : 100) + "%";
+    sheet.style.height = (p ? 100 * p.h / height : 100) + "%";
+    if (!p?.png) {
+      sheet.classList.add("placeholder");
+      sheet.textContent = p ? "Preview omitted to limit report size. See the PDF." : "No page " + (page + 1);
+      return;
+    }
+    const img = el("img");
+    img.alt = sides[i].label + ", page " + (page + 1);
+    img.src = "data:image/png;base64," + p.png;
+    img.draggable = false;
+    sheet.append(img);
+    for (const id of perPage[page]) {
+      const diff = visual.diffs[id], bbox = diff[i ? "right" : "left"]?.bbox;
+      if (!bbox || diff.kind !== "visual.region") continue;
+      const [x0, y0, x1, y1] = bbox;
+      const box = el("div", null, "box");
+      Object.assign(box.style, {
+        left: 100 * x0 / p.w + "%", top: 100 * y0 / p.h + "%",
+        width: 100 * (x1 - x0) / p.w + "%", height: 100 * (y1 - y0) / p.h + "%"
+      });
+      box.title = "View visual difference " + (id + 1);
+      box.dataset.index = id;
+      box.onclick = () => selectVisual(id);
+      sheet.append(box);
+    }
+  });
+  resize();
+  ports.forEach(port => port.scrollTo(0, 0));
+}
+
+// Both columns use the same point scale and top-left origin, even if the PDFs
+// have different page sizes. Zoom and scroll keep corresponding points aligned.
+function center(x, y) {
+  const port = ports[0];
+  const rect = port.getBoundingClientRect(), canvas = port.firstElementChild.getBoundingClientRect();
+  port.scrollBy(canvas.left - rect.left + x * scale - port.clientWidth / 2,
+                canvas.top - rect.top + y * scale - port.clientHeight / 2);
+}
+function resize() {
+  const port = ports[0];
+  const pad = 2 * parseFloat(getComputedStyle(port).paddingLeft);
+  scale = Math.min((Math.min(...ports.map(v => v.offsetWidth)) - pad) / width, (port.offsetHeight - pad) / height) * zoom;
+  for (const view of ports) {
+    view.firstElementChild.style.width = width * scale + "px";
+    view.firstElementChild.style.height = height * scale + "px";
+  }
+  byId("fit").textContent = zoom === 1 ? "Fit page" : Math.round(zoom * 100) + "%";
+  byId("out").disabled = zoom === 1;
+  byId("in").disabled = zoom === 5;
+}
+function magnify(change) {
+  const view = ports[0], rect = view.getBoundingClientRect(), canvas = view.firstElementChild.getBoundingClientRect();
+  const x = (view.clientWidth / 2 + rect.left - canvas.left) / scale;
+  const y = (view.clientHeight / 2 + rect.top - canvas.top) / scale;
+  zoom = change === 0 ? 1 : Math.min(5, Math.max(1, zoom + change));
+  resize();
+  center(x, y);
+}
+
+function locationLabel(side) {
+  if ("track_revisions" in side || side.settings) return "Document settings";
+  if ("section" in side) return "sections[" + side.section + "]";
+  const loc = side.range || side.block;
+  if (!loc) return "No document anchor";
+  const offsets = side.range ? " [" + loc.start + ", " + loc.end + ")" : "";
+  return loc.story + " " + loc.path + offsets;
+}
+function showProperties(body, side, other) {
+  const show = (name, value) => body.append(el("code", name + " = " + (value ?? "None")));
+  for (const [key, value] of Object.entries(side.properties || {})) {
+    if (key === "headers" || key === "footers" || key === "x-docloop-doc.indents") {
+      const peer = other?.properties?.[key];
+      const fields = new Set([...Object.keys(value || {}), ...Object.keys(peer || {})]);
+      for (const field of [...fields].sort()) {
+        const current = value?.[field], opposite = peer?.[field];
+        if (key === "x-docloop-doc.indents") {
+          if (current?.unit === opposite?.unit && current?.value === opposite?.value) continue;
+          const unit = current?.unit === "cjk_advance" ? "CJK advance" : current?.unit;
+          show("Indent (" + field.replaceAll("_", " ") + ")", current && current.value + " " + unit);
+        } else if (current !== opposite) {
+          const kind = key === "headers" ? "Header" : "Footer";
+          show(kind + " (" + field + ")", current);
+        }
+      }
+    } else if (key === "borders") {
+      const peer = other?.properties?.borders;
+      for (const edge of new Set([...Object.keys(value || {}), ...Object.keys(peer || {})])) {
+        const v = value?.[edge];
+        if (JSON.stringify(v) === JSON.stringify(peer?.[edge])) continue;
+        show("Border (" + edge + ")", v && (v.width_pt + " pt · #" + v.color +
+            " · gap " + v.space_pt + " pt · style " + v.kind));
+      }
+    } else if ("section" in side || side.settings || key === "section_break") {
+      const label = {page_width_pt: "Page width", page_height_pt: "Page height", orientation: "Orientation",
+        section_break: "Section break after paragraph", default_tab_pt: "Default tab stop",
+        even_and_odd_headers: "Different odd and even headers", mirror_margins: "Mirror margins"};
+      const displayed = key.endsWith("_pt") && value != null ? value + " pt" :
+        (value && typeof value === "object" ? JSON.stringify(value) : value);
+      show(label[key] || key.replaceAll("_", " "), displayed);
+    } else {
+      show(key, JSON.stringify(value));
+    }
+  }
+}
+function revisionTime(data) {
+  // Word stores wall time without a timezone. Keep invalid or non-DTTM
+  // metadata distinguishable without guessing a date or UTC offset.
+  if (!data) return "";
+  if (/^[0-9a-f]{8}$/i.test(data)) {
+    const n = parseInt(data.match(/../g).reverse().join(""), 16);
+    const minute = n & 63, hour = n >>> 6 & 31, day = n >>> 11 & 31;
+    const month = n >>> 16 & 15, year = 1900 + (n >>> 20 & 511);
+    const pad = v => String(v).padStart(2, "0");
+    if (minute < 60 && hour < 24 && month && month <= 12 && day && day <= new Date(Date.UTC(year,month,0)).getUTCDate())
+      return " · " + year + "-" + pad(month) + "-" + pad(day) + " " + pad(hour) + ":" + pad(minute);
+  }
+  return " · record " + data.slice(0, 64);
+}
+function changedValues(put, label, value, peer, ignored = []) {
+  const keys = new Set([...Object.keys(value || {}), ...Object.keys(peer || {})]);
+  for (const key of keys) {
+    if (ignored.includes(key)) continue;
+    const a = value?.[key], b = peer?.[key];
+    if (JSON.stringify(a) === JSON.stringify(b)) continue;
+    const name = key.replaceAll("_", " ");
+    const shown = key === "fill" && a ? "#" + a : JSON.stringify(a) ?? "absent";
+    put(label + " · " + name + " = " + shown.slice(0, 240));
+  }
+}
+function describeEvidence(body, side, other) {
+  // Expose changes that have no printed glyphs. Field instructions and
+  // authored review text are untrusted strings, never markup or links.
+  const put = value => body.append(el("code", value));
+  if ("track_revisions" in side) put("Track changes " + (side.track_revisions ? "on" : "off"));
+  if (side.section_break) put("Section break after paragraph");
+  if (side.paragraph_mark) put("Paragraph mark");
+  if (side.hidden) put("Includes hidden text");
+  if (side.range?.story?.startsWith("word/comments.xml#"))
+    put("Comment " + side.range.story.split("#")[1]);
+  if (side.comment) changedValues(put, "Comment", side.comment, other?.comment);
+  if (side.anchors) {
+    const changed = side.anchors.filter((v, i) => JSON.stringify(v) !== JSON.stringify(other?.anchors?.[i]));
+    if (!side.anchors.length) put("No bookmark or note anchor");
+    for (const v of (changed.length ? changed : side.anchors).slice(0, 8)) {
+      const name = v.kind === "note" ? v.story : "Bookmark " + v.name + " · " + v.role;
+      put(name + " · offset " + v.offset + (v.after_mark ? " after mark" : "") +
+          (v.flags ? " · flags " + v.flags : ""));
+    }
+    if (changed.length > 8) put("More anchors in report.json");
+  }
+  if (side.references) {
+    const refs = side.references;
+    if (!refs.length) put("No comment anchor");
+    for (const ref of refs.slice(0, 6))
+      put("Comment " + ref.story.split("#")[1] + " · " + ref.role + " · offset " + ref.offset);
+    if (refs.length > 6) put("More comment anchors in report.json");
+  }
+  if (side.revisions) {
+    const labels = {ins: "Insertion", del: "Deletion", format: "Formatting",
+      move_from: "Moved from", move_to: "Moved to", para_format: "Paragraph formatting",
+      para_mark_ins: "Paragraph mark inserted", para_mark_del: "Paragraph mark deleted"};
+    if (!side.revisions.length) put("No pending mark");
+    const changed = side.revisions.filter((m, i) => JSON.stringify(m) !== JSON.stringify(other?.revisions?.[i]));
+    for (const m of (changed.length ? changed : side.revisions).slice(0, 8)) {
+      const who = m.author ? " · " + m.author : "";
+      const where = (m.row == null ? "" : " · Row " + (m.row + 1)) +
+        (m.paragraph_mark ? " · Paragraph mark" : "");
+      put((labels[m.type] || m.type) + where + who + revisionTime(m.data) + " · [" + m.start + ", " + m.end + ")");
+      if (m.hidden_range) put("Hidden offsets [" + m.hidden_range.join(", ") + ")");
+      if (m.history_sha256) put("Previous formatting SHA-256 " + m.history_sha256.slice(0, 16) + "…");
+    }
+    if (side.revisions.length > 8) put("See report.json for all " + side.revisions.length + " marks.");
+  }
+  for (const key of ["fields", "objects", "grid"]) {
+    const items = side[key];
+    if (!items) continue;
+    const peer = other?.[key] || [];
+    const count = Math.max(items.length, peer.length);
+    let shown = 0;
+    for (let j = 0; j < count; j++) {
+      const value = items[j], before = peer[j];
+      if (JSON.stringify(value) === JSON.stringify(before)) continue;
+      if (++shown > 6) {
+        put("More changes in report.json");
+        break;
+      }
+      const name = {fields: "Field", objects: "Drawing", grid: "Row"}[key] + " " + (j + 1);
+      if (!value) { put(name + " absent"); continue; }
+      if (key === "fields") {
+        const code = value.instruction;
+        const excerpt = code.length > 512 ? code.slice(0, 256) + "…" + code.slice(-255) : code;
+        put(name + " · offset " + value.offset + " · " + visibleText(excerpt));
+        if (code.length > 512) put("Excerpt. See report.json for the complete instruction.");
+        if (value.result_length !== before?.result_length || value.has_result !== before?.has_result)
+          put(value.has_result ? "Result length " + value.result_length : "No stored result");
+        if (value.kind !== undefined && value.kind !== before?.kind) put("Field type " + value.kind);
+        if (value.state || before?.state)
+          put(value.state?.length ? value.state.join(", ").replaceAll("_", " ") : "No field flags");
+        if (value.hidden_marker !== before?.hidden_marker)
+          put(value.hidden_marker ? "Hidden field marker" : "Visible field marker");
+        if (value.form && "checked" in value.form) put(value.form.checked ? "Checked" : "Unchecked");
+        if (value.payload_sha256 && value.payload_sha256 !== before?.payload_sha256)
+          put("Data SHA-256 " + value.payload_sha256.slice(0, 16) + "…");
+      } else if (key === "objects") {
+        put(name + " · offset " + value.offset);
+        if (value.rect_pt) put("Box " + value.rect_pt.join(", ") + " pt");
+        if (value.width_pt) put(value.width_pt + " × " + value.height_pt + " pt");
+        if (value.sha256) put("SHA-256 " + value.sha256.slice(0, 16) + "…");
+        changedValues(put, name, value, before, ["offset", "width_pt", "height_pt", "rect_pt", "sha256"]);
+      } else {
+        changedValues(put, name, value, before, ["cells"]);
+        let shownCells = 0;
+        for (let i = 0; i < Math.max(value.cells.length, before?.cells.length || 0); i++) {
+          const cell = value.cells[i], prior = before?.cells[i];
+          if (JSON.stringify(cell) === JSON.stringify(prior)) continue;
+          if (++shownCells > 4) { put("More cell changes in report.json"); break; }
+          const label = name + " · Cell " + (i + 1);
+          if (cell && prior) changedValues(put, label, cell, prior);
+          else put(label + (cell ? " · width " + cell.width_pt + " pt" : " absent"));
+        }
+      }
+    }
+  }
+}
+function visibleText(text = "") {
+  // Keep DocText offsets in the JSON. Make otherwise invisible changes legible.
+  const marks = {"\x1e": "‑", "\x1f": "¬", "\t": "⇥", "\v": "↵", "\n": "↵", "\r": "¶",
+    "\f": "[Page break]", "\x0e": "[Column break]", "\xa0": "[NBSP]", "\u200b": "[Zero-width space]",
+    "\x02": "[Note]", "\x05": "[Comment]", "\ufffc": "[Object]"};
+  return text.replace(/[\x00-\x1f\xa0\u200b\ufffc]/g, ch => marks[ch] || "[U+" + ch.charCodeAt(0).toString(16).padStart(4, "0") + "]");
+}
+function snippet(side, i, other) {
+  const row = el("div", null, "snippet " + (i ? "b" : "a"));
+  const body = el("div"), line = el("p");
+  row.append(el("span", i ? "B" : "A", "badge"), body);
+  body.append(line);
+  if ("track_revisions" in side || side.settings) {
+    line.append(el("mark", "Document settings"));
+  } else if ("section" in side) {
+    line.append(el("mark", "Section " + (side.section + 1)));
+  } else if (side.block) {
+    line.textContent = side.rows + " rows × " + side.cols + " columns";
+  } else {
+    const text = side.text || "";
+    const shown = visibleText(text.trim() ? text : text.replaceAll(" ", "·").replaceAll("\t", "⇥"));
+    const mark = el("mark", side.paragraph_mark ? "¶" : shown || "∅");
+    if (/[\x1e\x1f\v]/.test(text)) mark.title = "‑ non-breaking hyphen, ¬ soft hyphen, ↵ line break";
+    line.append(visibleText(side.before || ""), mark, visibleText(side.after || ""));
+    if (side.clipped) body.append(el("small", "Excerpt. See the content report for the full text."));
+  }
+  showProperties(body, side, other);
+  describeEvidence(body, side, other);
+  return row;
+}
+function contentItem(diff, i) {
+  const article = el("article"), heading = el("h2");
+  heading.append(el("span", "#" + (i + 1), "index"), diff.message || diff.kind);
+  article.append(heading);
+  const details = el("details");
+  details.append(el("summary", "Document locations"));
+  [diff.evidence.left, diff.evidence.right].forEach((side, j, pair) => {
+    if (!side) return;
+    article.append(snippet(side, j, pair[1 - j]));
+    details.append(el("code", (j ? "B " : "A ") + locationLabel(side)));
+  });
+  article.append(details);
+  return article;
+}
+function visualItem(diff, i) {
+  const button = el("button", null, "visual-entry");
+  const summary = el("span", "Page " + (pageOf(diff) + 1));
+  const loc = diff.left || diff.right;
+  let detail = diff.message;
+  if (diff.kind === "visual.region") {
+    const pixels = diff.evidence?.changed_pixels;
+    const point = loc.bbox.slice(0, 2).map(v => +v.toFixed(2)).join(", ");
+    detail = (pixels != null ? number(pixels) + " px · " : "") + "(" + point + ") pt";
+  }
+  summary.append(el("small", detail || diff.kind));
+  button.append(summary, el("span", "#" + (i + 1), "index"));
+  button.id = "diff-" + i;
+  button.onclick = () => selectVisual(i);
+  return button;
+}
+function showList(next, through = 0) {
+  mode = next;
+  for (const id of ["visual", "content"]) byId(id).setAttribute("aria-pressed", mode === id);
+  const isVisual = mode === "visual", diffs = isVisual ? visual.diffs : content.diffs;
+  changes.replaceChildren();
+  changes.scrollTop = 0;
+  const important = notices.filter(item => item.important);
+  const minor = notices.filter(item => !item.important);
+  if (important.length) {
+    const alert = el("div", null, "cautions");
+    for (const item of important) alert.append(el("p", item.message));
+    changes.append(alert);
+  }
+  if (!isVisual && operations?.applied) {
+    const log = el("details", null, "operations");
+    const noun = operations.total === 1 ? "operation" : "operations";
+    log.append(el("summary", operations.applied + " of " + operations.total + " " + noun + " applied"));
+    log.append(el("p", "These targets were resolved in order. The comparison aligns the two saved texts independently. Repeated text can align at a different position."));
+    for (const op of operations.targets) {
+      const loc = op.resolved;
+      let address = "Multiple targets";
+      if (loc?.path) {
+        address = loc.story + " " + loc.path;
+        if (loc.start != null) address += " [" + loc.start + ", " + loc.end + ")";
+        else if (loc.offset != null) address += " · offset " + loc.offset;
+      }
+      log.append(el("code", "Operation " + op.number + " · " + address));
+    }
+    if (operations.applied > operations.targets.length) log.append(el("p", "See result.json for all applied operations."));
+    changes.append(log);
+  }
+  if (minor.length) {
+    const list = el("details", null, "cautions");
+    list.append(el("summary", minor.length === 1 ? "1 review note" : minor.length + " review notes"));
+    for (const item of minor) list.append(el("p", item.message));
+    changes.append(list);
+  }
+  if (isVisual) {
+    const dpi = visual["x-loupe-pixel.dpi"], threshold = visual["x-loupe-pixel.threshold"];
+    const note = dpi ? dpi + " dpi · Threshold " + (threshold ?? 0) + ". " : "";
+    const hint = diffs.length ? "Select a difference to view it on the page." : "";
+    if (note || hint) changes.append(el("p", note + hint, "changes-note"));
+  } else {
+    const notes = [];
+    if (content.total && !visual.diffs.length)
+      notes.push("No pixel changes measured in this rendered view. Review the content changes below.");
+    if (!content.total && content.different_bytes)
+      notes.push("The source files differ. Some binary records and settings fall outside this comparison.");
+    if (content.total > diffs.length)
+      notes.push("Showing " + diffs.length + " of " + content.total + " changes. See report.json for the rest.");
+    if (notes.length) changes.append(el("p", notes.join(" "), "changes-note"));
+  }
+  if (!diffs.length) {
+    if (!isVisual && content.total) return;
+    changes.append(el("p", isVisual ? "No visual differences detected." : "No content differences reported.", "zero"));
+    return;
+  }
+  let start = 0;
+  const more = el("button", "Show more differences", "more");
+  function append(end) {
+    more.remove();
+    for (; start < Math.min(diffs.length, end); start++) {
+      changes.append((isVisual ? visualItem : contentItem)(diffs[start], start));
+    }
+    if (start < diffs.length) changes.append(more);
+  }
+  more.onclick = () => append(start + 100);
+  append(Math.max(100, through + 1));
+  if (isVisual) byId("diff-" + focusIndex)?.setAttribute("aria-current", "true");
+}
+function selectVisual(i) {
+  if (!byId("diff-" + i)) showList("visual", i);
+  byId("diff-" + focusIndex)?.removeAttribute("aria-current");
+  focusIndex = i;
+  const entry = byId("diff-" + i), diff = visual.diffs[i];
+  entry.setAttribute("aria-current", "true");
+  if (pageOf(diff) !== page) drawPage(pageOf(diff));
+  else drawDetail();
+  entry.scrollIntoView({block: "nearest"});
+  highlights(true);
+  document.querySelectorAll(".box").forEach(box => box.classList.toggle("focus", +box.dataset.index === i));
+  const bbox = (diff.left || diff.right).bbox;
+  if (bbox) center((bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2);
+}
+function go(index) {
+  if (index < 0 || index >= total) return;
+  byId("diff-" + focusIndex)?.removeAttribute("aria-current");
+  focusIndex = -1;
+  drawPage(index);
+}
+byId("prev").onclick = () => go(page - 1);
+byId("next").onclick = () => go(page + 1);
+pageSelect.onchange = () => go(+pageSelect.value);
+byId("out").onclick = () => magnify(-.5);
+byId("in").onclick = () => magnify(.5);
+byId("fit").onclick = () => magnify(0);
+byId("marks").onclick = () => highlights(byId("marks").getAttribute("aria-pressed") !== "true");
+byId("content").hidden = !content;
+byId("content").firstElementChild.textContent = content?.total || 0;
+byId("visual").firstElementChild.textContent = visual.diffs.length;
+byId("content").onclick = () => showList("content");
+byId("visual").onclick = () => showList("visual");
+document.addEventListener("keydown", event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.target === pageSelect) return;
+  const shortcut = {ArrowLeft: "prev", ArrowRight: "next", "+": "in", "=": "in", "-": "out", "0": "fit", h: "marks", H: "marks"}[event.key];
+  if (shortcut) { event.preventDefault(); byId(shortcut).click(); }
+});
+drawPage(page);
+showList(content && (content.total || !visual.diffs.length) ? "content" : "visual");
+new ResizeObserver(resize).observe(ports[0]);
+</script>
+</body>
+</html>
