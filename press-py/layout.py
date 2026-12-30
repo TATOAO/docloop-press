@@ -106,6 +106,14 @@ def characters(paragraph, fonts, warn):
                 warn(node.tag)
 
 
+def visible_width(line):
+    """Width without trailing spaces, which hang past the margin."""
+    end = len(line)
+    while end and line[end - 1][0] == " ":
+        end -= 1
+    return sum(g[3] for g in line[:end])
+
+
 def lines(stream, width):
     """Wrap on spaces across run boundaries, splitting overlong words as needed."""
     line, used, split = [], 0, 0
@@ -115,7 +123,8 @@ def lines(stream, width):
             yield line or [("", *glyph[1:])], glyph[0] == "page"
             line, used, split = [], 0, 0
             continue
-        while line and used + glyph[3] > width:
+        # A space never starts a break: trailing spaces hang past the margin.
+        while glyph[0] != " " and line and used + glyph[3] > width:
             cut = split or len(line)
             yield line[:cut], False
             line = line[cut:]
@@ -199,7 +208,7 @@ def draw(body, fonts, warn, deadline):
             if y + leading > height - bottom and y > top:
                 pdf.showPage()
                 y = top
-            remainder = available - sum(g[3] for g in line)
+            remainder = available - visible_width(line)
             x = left + remainder * {"center": 0.5, "right": 1}.get(align, 0)
             for (name, points), group in groupby(line, key=lambda g: g[1:3]):
                 text = "".join(g[0] for g in group)
